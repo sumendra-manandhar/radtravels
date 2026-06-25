@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expedition Packages — Yeti Trails</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style type="text/tailwindcss">
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* ══ SYSTEM DESIGN VARIABLES ══ */
+      :root {
+        --saffron: #e8870a;
+        --pine: #1e3a2f;
+        --ice: #c8dde8;
+        --red: #c0392b;
+        --transition-speed: 0.6s;
+      }
+
+      /* Alpine Dark Mode Theme Matrix */
+      html.dark {
+        --snow: #f5f2ec;
+        --earth: #110d06; /* Solid dark base layer */
+        --mist: #8a9ba8;
+        --card-bg: rgba(245, 242, 236, 0.03);
+        --border: rgba(245, 242, 236, 0.08);
+        --nav-blend: rgba(17, 13, 6, 0.92);
+
+        /* Discipline Ambient Viewport Vectors */
+        --all-bg: radial-gradient(circle at 50% -20%, #2e2212 0%, #110d06 70%);
+        --trek-bg: radial-gradient(circle at 50% -20%, #0f2b20 0%, #110d06 75%);
+        --mtb-bg: radial-gradient(circle at 50% -20%, #421e05 0%, #110d06 75%);
+      }
+
+      /* Mountain Light Mode Theme Matrix */
+      html.light {
+        --snow: #1a1208;
+        --earth: #f5f4ef;
+        --mist: #5a6b78;
+        --card-bg: rgba(26, 18, 8, 0.03);
+        --border: rgba(26, 18, 8, 0.08);
+        --nav-blend: rgba(245, 244, 239, 0.92);
+
+        /* Discipline Ambient Viewport Vectors */
+        --all-bg: radial-gradient(circle at 50% -20%, #eae5d8 0%, #f5f4ef 70%);
+        --trek-bg: radial-gradient(circle at 50% -20%, #d5ebd9 0%, #f5f4ef 75%);
+        --mtb-bg: radial-gradient(circle at 50% -20%, #f0dec9 0%, #f5f4ef 75%);
+      }
+
+      body {
+        background: var(--all-bg);
+        color: var(--snow);
+        font-family: "Inter", sans-serif;
+        font-weight: 300;
+        overflow-x: hidden;
+        padding-top: 90px;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        transition:
+          background var(--transition-speed) cubic-bezier(0.25, 1, 0.5, 1),
+          color var(--transition-speed) ease;
+      }
+
+      /* Atmospheric State Changes */
+      body.state-trekking {
+        background: var(--trek-bg);
+      }
+      body.state-mtb {
+        background: var(--mtb-bg);
+      }
+
+      /* ── NAV STYLING ── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.4rem 3rem;
+        background: var(--nav-blend);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--border);
+        transition:
+          background var(--transition-speed),
+          border-color var(--transition-speed);
+      }
+      .logo {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 1.3rem;
+        letter-spacing: -0.02em;
+        color: var(--snow);
+        text-decoration: none;
+      }
+      .logo span {
+        color: var(--saffron);
+      }
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 2.5rem;
+      }
+      .nav-links {
+        display: flex;
+        gap: 2.5rem;
+        list-style: none;
+        align-items: center;
+      }
+      .nav-links a {
+        color: var(--snow);
+        text-decoration: none;
+        font-size: 0.82rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        opacity: 0.7;
+        transition: opacity 0.2s;
+      }
+      .nav-links a:hover,
+      .nav-links a.active {
+        opacity: 1;
+      }
+      .nav-cta {
+        background: var(--saffron);
+        color: #1a1208 !important;
+        opacity: 1 !important;
+        padding: 0.55rem 1.4rem;
+        border-radius: 2px;
+        font-weight: 500;
+      }
+
+      .theme-toggle {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        color: var(--snow);
+        cursor: pointer;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        transition:
+          background 0.2s,
+          border-color 0.2s;
+      }
+      .theme-toggle:hover {
+        border-color: var(--saffron);
+      }
+
+      /* ── CATALOG HEADINGS ── */
+      .hub-header {
+        max-width: 1400px;
+        margin: 4rem auto 2rem;
+        padding: 0 3rem;
+        width: 100%;
+      }
+      .sec-eyebrow {
+        font-size: 0.72rem;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--saffron);
+        margin-bottom: 0.8rem;
+        display: block;
+      }
+      .hub-title {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: clamp(2.5rem, 5vw, 4.5rem);
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+      }
+
+      /* ── INTERACTIVE FILTER DASHBOARD ── */
+      .filter-dashboard {
+        max-width: 1400px;
+        margin: 0 auto 3rem;
+        padding: 0 3rem;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+      .filter-row {
+        display: flex;
+        align-items: center;
+        gap: 1.2rem;
+        flex-wrap: wrap;
+      }
+      .filter-label {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--mist);
+        min-width: 90px;
+      }
+
+      .filter-pill-box {
+        display: flex;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+      }
+      .filter-btn {
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--mist);
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 0.8rem;
+        letter-spacing: 0.05em;
+        padding: 0.5rem 1.4rem;
+        border-radius: 4px;
+        cursor: pointer;
+        transition:
+          all 0.2s ease,
+          background 0.3s;
+        backdrop-filter: blur(4px);
+      }
+      html.dark .filter-btn:hover {
+        color: var(--snow);
+        border-color: rgba(245, 242, 236, 0.3);
+      }
+      html.light .filter-btn:hover {
+        color: var(--snow);
+        border-color: rgba(26, 18, 8, 0.3);
+      }
+      .filter-btn.active {
+        background: var(--saffron);
+        color: #1a1208;
+        border-color: var(--saffron);
+      }
+
+      .results-counter {
+        font-size: 0.82rem;
+        color: var(--mist);
+        margin-top: 0.5rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border);
+      }
+      .results-counter span {
+        color: var(--saffron);
+        font-weight: 600;
+      }
+
+      /* ── AUTOMATED RESPONSIVE CATALOG ENGINE ── */
+      .catalog-wrapper {
+        max-width: 1400px;
+        margin: 0 auto 6rem;
+        padding: 0 3rem;
+        width: 100%;
+        flex-grow: 1;
+      }
+      .catalog-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        align-items: stretch;
+      }
+
+      .pkg-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        transition:
+          transform 0.4s cubic-bezier(0.2, 1, 0.2, 1),
+          border-color 0.3s,
+          background var(--transition-speed);
+      }
+      .pkg-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--saffron);
+      }
+
+      .pkg-img {
+        height: 230px;
+        overflow: hidden;
+        position: relative;
+        width: 100%;
+        background: rgba(0, 0, 0, 0.1);
+      }
+      .pkg-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+      .pkg-card:hover .pkg-img img {
+        transform: scale(1.04);
+      }
+
+      .pkg-badge {
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 0.65rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 0.3rem 0.7rem;
+        border-radius: 2px;
+        color: #1a1208;
+      }
+      html.dark .pkg-badge.easy {
+        background: var(--snow);
+        color: #1a1208;
+      }
+      html.light .pkg-badge.easy {
+        background: #1a1208;
+        color: #faf9f5;
+      }
+      .pkg-badge.moderate {
+        background: var(--ice);
+        color: #1a1208;
+      }
+      .pkg-badge.challenging {
+        background: var(--red);
+        color: #fff;
+      }
+
+      /* Flex Card Expansion Properties */
+      .pkg-body {
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+      }
+      .meta-top-block {
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+      }
+      .pkg-meta {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 0.8rem;
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--mist);
+      }
+      .pkg-name {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 1.25rem;
+        margin-bottom: 0.6rem;
+        color: var(--snow);
+      }
+      .pkg-desc {
+        font-size: 0.86rem;
+        line-height: 1.6;
+        color: var(--snow);
+        opacity: 0.7;
+        margin-bottom: 1.5rem;
+      }
+
+      /* Locked Base Level Card alignment rules */
+      .pkg-footer {
+        margin-top: auto;
+        padding-top: 1.2rem;
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .pkg-price .from {
+        font-size: 0.7rem;
+        color: var(--mist);
+        display: block;
+        text-transform: uppercase;
+      }
+      .pkg-price .amount {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 1.4rem;
+        color: var(--saffron);
+      }
+      .pkg-link {
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--snow);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        transition: gap 0.2s;
+        font-weight: 500;
+      }
+      .pkg-link:hover {
+        gap: 0.7rem;
+        color: var(--saffron);
+      }
+
+      /* ── EXCEPTION FALLBACK EMPTY VIEW ── */
+      .empty-state {
+        display: none;
+        text-align: center;
+        padding: 5rem 2rem;
+        border: 1px dashed var(--border);
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.02);
+      }
+      .empty-state.active {
+        display: block;
+        grid-column: span 3;
+      }
+
+      /* ── PERSISTENT SYSTEM FOOTER ── */
+      footer {
+        padding: 4rem 3rem 2rem;
+        border-top: 1px solid var(--border);
+        width: 100%;
+        margin-top: auto;
+      }
+      .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.78rem;
+        color: var(--mist);
+      }
+
+      @media (max-width: 1024px) {
+        .catalog-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .empty-state.active {
+          grid-column: span 2;
+        }
+      }
+      @media (max-width: 768px) {
+        nav {
+          padding: 1.2rem 1.5rem;
+        }
+        .hub-header,
+        .filter-dashboard,
+        .catalog-wrapper {
+          padding: 0 1.5rem;
+        }
+        .catalog-grid {
+          grid-template-columns: 1fr;
+        }
+        .empty-state.active {
+          grid-column: span 1;
+        }
+        footer {
+          padding: 2rem 1.5rem;
+        }
+        .footer-bottom {
+          flex-direction: column;
+          gap: 1rem;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- <nav>
+      <a href="#" class="logo">Yeti<span>Trails</span></a>
+      <div class="nav-right">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="package.html" class="nav-link">Package</a>
+        <a href="#" class="nav-link active">Expeditions</a>
+        <a href="contact.html" class="nav-link">Get In Touch</a>
+        <button class="theme-toggle" id="themeToggleBtn">☀️</button>
+      </div>
+    </nav> -->
+
+    <!-- NAV -->
+    <nav
+      id="nav"
+      class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-6 md:px-12 py-6"
+    >
+      <div class="max-w-7xl mx-auto flex items-center justify-between w-full">
+        <a
+          href="#"
+          id="nav-logo"
+          class="font-syne font-extrabold text-xl tracking-tight drop-shadow-md transition-colors"
+          >Yeti<span class="text-saffron">Trails</span></a
+        >
+        <ul
+          id="nav-links"
+          class="hidden md:flex items-center gap-10 list-none drop-shadow-sm transition-colors"
+        >
+          <li>
+            <a
+              href="index.html"
+              class="text-[0.82rem] tracking-widest uppercase font-medium opacity-80 hover:opacity-100 transition-opacity"
+              >Home</a
+            >
+          </li>
+          <li>
+            <a
+              href="about.html"
+              class="text-[0.82rem] tracking-widest uppercase font-medium opacity-80 hover:opacity-100 transition-opacity"
+              >About Us</a
+            >
+          </li>
+          <li>
+            <a
+              href="expeditions.html"
+              class="text-[0.82rem] tracking-widest uppercase font-medium opacity-80 hover:opacity-100 transition-opacity"
+              >Expeditions</a
+            >
+          </li>
+          <li>
+            <a
+              href="media.html"
+              class="text-[0.82rem] tracking-widest uppercase font-medium opacity-80 hover:opacity-100 transition-opacity"
+              >Media</a
+            >
+          </li>
+          <li>
+            <a
+              href="contact.html"
+              class="text-[0.82rem] tracking-widest uppercase font-medium opacity-80 hover:opacity-100 transition-opacity"
+              >Get In Touch</a
+            >
+          </li>
+          <li>
+            <a
+              href="faq.html"
+              class="text-[0.82rem] tracking-widest uppercase font-medium opacity-80 hover:opacity-100 transition-opacity"
+              >FAQ</a
+            >
+          </li>
+          <button class="theme-toggle" id="themeToggleBtn">☀️</button>
+        </ul>
+      </div>
+    </nav>
+
+    <header class="hub-header">
+      <span class="sec-eyebrow">Outdoor Catalog</span>
+      <h1 class="hub-title">Find Your Next Line.</h1>
+    </header>
+
+    <div class="filter-dashboard">
+      <div class="filter-row">
+        <div class="filter-label">Activity</div>
+        <div class="filter-pill-box">
+          <button
+            class="filter-btn active"
+            data-filter-type="activity"
+            data-value="all"
+          >
+            All Disciplines
+          </button>
+          <button
+            class="filter-btn"
+            data-filter-type="activity"
+            data-value="trekking"
+          >
+            🥾 Trekking
+          </button>
+          <button
+            class="filter-btn"
+            data-filter-type="activity"
+            data-value="mtb"
+          >
+            🚵 Mountain Biking
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div class="filter-label">Difficulty</div>
+        <div class="filter-pill-box">
+          <button
+            class="filter-btn active"
+            data-filter-type="difficulty"
+            data-value="all"
+          >
+            All Levels
+          </button>
+          <button
+            class="filter-btn"
+            data-filter-type="difficulty"
+            data-value="easy"
+          >
+            Easy / Beginner
+          </button>
+          <button
+            class="filter-btn"
+            data-filter-type="difficulty"
+            data-value="moderate"
+          >
+            Moderate / Intermediate
+          </button>
+          <button
+            class="filter-btn"
+            data-filter-type="difficulty"
+            data-value="challenging"
+          >
+            Challenging / Expert
+          </button>
+        </div>
+      </div>
+
+      <div class="results-counter" id="counterTarget">
+        Showing <span>0</span> matching routes
+      </div>
+    </div>
+
+    <main class="catalog-wrapper">
+      <div class="catalog-grid" id="catalogGrid">
+        <div class="empty-state" id="emptyStateViewport">
+          <div class="text-4xl mb-3">🧭</div>
+          <h3 class="font-bold text-lg mb-1 text-current">
+            No Matching Expeditions
+          </h3>
+          <p class="text-sm opacity-60 max-w-sm mx-auto">
+            Try broadening your activity selection or switching your difficulty
+            parameters.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-bottom">
+        <span>© 2026 YetiTrails. All rights reserved.</span>
+        <span>Made with ❤️ in Kathmandu</span>
+      </div>
+    </footer>
+
+    <script>
+      // ══════════════════════════════════════════════════════════════
+      //  COMPREHENSIVE CATALOG DATA REPOSITORY MATRIX
+      // ══════════════════════════════════════════════════════════════
+      const routesDatabase = [
+        // ── TREKKING SECTOR ──
+        {
+          id: "ebc",
+          activity: "trekking",
+          difficulty: "challenging",
+          badgeLabel: "Challenging",
+          name: "Everest Base Camp",
+          days: "14 days",
+          elevation: "5,545m",
+          maxGroup: "Max 12",
+          desc: "Walk in the footsteps of Hillary and Tenzing. Fly into Lukla, trek through Namche Bazaar, and stand at the base of the world's highest peak.",
+          price: "$1,599",
+          img: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=700&q=80",
+        },
+        {
+          id: "annapurna-circuit",
+          activity: "trekking",
+          difficulty: "moderate",
+          badgeLabel: "Moderate",
+          name: "Annapurna Circuit",
+          days: "16 days",
+          elevation: "5,416m",
+          maxGroup: "Max 14",
+          desc: "Nepal's most iconic loop. Cross Thorong La Pass at 5,416m, soak in Tatopani's hot springs, and walk through apple orchards of Marpha.",
+          price: "$1,200",
+          img: "https://images.unsplash.com/photo-1605540436563-5bca919ae766?w=700&q=80",
+        },
+        {
+          id: "langtang",
+          activity: "trekking",
+          difficulty: "easy",
+          badgeLabel: "Easy–Moderate",
+          name: "Langtang Valley",
+          days: "10 days",
+          elevation: "4,773m",
+          maxGroup: "Max 16",
+          desc: "The closest Himalayan trek from Kathmandu. Dense forest, Tibetan Buddhist culture, stunning glaciers and a quiet trail that rewards exploration.",
+          price: "$850",
+          img: "https://images.unsplash.com/photo-1565073624497-7144969f5c9b?w=700&q=80",
+        },
+        {
+          id: "manaslu",
+          activity: "trekking",
+          difficulty: "challenging",
+          badgeLabel: "Challenging",
+          name: "Manaslu Circuit",
+          days: "14 days",
+          elevation: "5,160m",
+          maxGroup: "Max 10",
+          desc: "Remote, raw, and spectacular. Circle the 8th-highest peak on Earth through ancient Buddhist villages, rhododendron forests, and dramatic passes.",
+          price: "$1,599",
+          img: "https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=700&q=80",
+        },
+        {
+          id: "abc",
+          activity: "trekking",
+          difficulty: "moderate",
+          badgeLabel: "Moderate",
+          name: "Annapurna Base Camp",
+          days: "13 days",
+          elevation: "4,130m",
+          maxGroup: "Max 14",
+          desc: "Step into the sanctuary — a natural amphitheatre of snowy giants. Sunrise painting Annapurna South gold is one of Nepal's most moving moments.",
+          price: "$900",
+          img: "https://images.unsplash.com/photo-1598948485421-1c5b9d93fd13?w=700&q=80",
+        },
+        {
+          id: "poonhill-express",
+          activity: "trekking",
+          difficulty: "easy",
+          badgeLabel: "Easy",
+          name: "Poon Hill Express",
+          days: "5 days",
+          elevation: "3,210m",
+          maxGroup: "Max 18",
+          desc: "Nepal's most popular short trek. Panoramic sunrise views of Annapurna, Dhaulagiri and Machhapuchhre. Budget-friendly and highly accessible.",
+          price: "$420",
+          img: "https://images.unsplash.com/photo-1553073520-80b5ad5ec870?w=700&q=80",
+        },
+
+        // ── MOUNTAIN BIKING SECTOR ──
+        {
+          id: "mustang-descent",
+          activity: "mtb",
+          difficulty: "challenging",
+          badgeLabel: "Expert",
+          name: "Upper Mustang Descent",
+          days: "12 days",
+          elevation: "3,760m",
+          maxGroup: "Max 8",
+          desc: "The crown jewel. Jeep to Muktinath, ride the dramatic Kaligandaki gorge through a Tibetan high-altitude desert down to scenic Pokhara.",
+          price: "$2,400",
+          img: "https://images.unsplash.com/photo-1571732154690-f6d1c3e5178a?w=700&q=80",
+        },
+        {
+          id: "annapurna-mtb",
+          activity: "mtb",
+          difficulty: "challenging",
+          badgeLabel: "Advanced",
+          name: "Annapurna MTB Circuit",
+          days: "18 days",
+          elevation: "5,416m",
+          maxGroup: "Max 8",
+          desc: "221km of true technical trails through Manang Valley to Thorong La Pass. Features steep technical climbs and high-speed valley descents.",
+          price: "$2,200",
+          img: "https://images.unsplash.com/photo-1558980664-10e7170b5df9?w=700&q=80",
+        },
+        {
+          id: "ktm-loop",
+          activity: "mtb",
+          difficulty: "moderate",
+          badgeLabel: "Intermediate",
+          name: "Kathmandu Valley Loop",
+          days: "3 days",
+          elevation: "2,100m",
+          maxGroup: "Max 10",
+          desc: "Climb into Shivapuri National Park's dense forest, then bomb down through rural villages and ancient temple-dotted ridge trails.",
+          price: "$380",
+          img: "https://images.unsplash.com/photo-1594819047050-99defca82545?w=700&q=80",
+        },
+        {
+          id: "nagarkot-ride",
+          activity: "mtb",
+          difficulty: "moderate",
+          badgeLabel: "Intermediate",
+          name: "Nagarkot–Namobuddha",
+          days: "2 days",
+          elevation: "2,175m",
+          maxGroup: "Max 12",
+          desc: "Nepal's most scenic ridge trail ride. Weaves through Chisapani, traditional terraced fields, and historical valley lookouts.",
+          price: "$220",
+          img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700&q=80",
+        },
+        {
+          id: "sarangkot-sunrise",
+          activity: "mtb",
+          difficulty: "easy",
+          badgeLabel: "Beginner",
+          name: "Sarangkot Sunrise Ride",
+          days: "1 day",
+          elevation: "1,592m",
+          maxGroup: "Max 14",
+          desc: "Catch the iconic Annapurna dawn view from Sarangkot, then descend a flowing singletrack directly to Phewa Lake for lunch.",
+          price: "$95",
+          img: "https://images.unsplash.com/photo-1614624532983-4ce03382d63d?w=700&q=80",
+        },
+        {
+          id: "poonhill-emtb",
+          activity: "mtb",
+          difficulty: "moderate",
+          badgeLabel: "E-MTB",
+          name: "Poon Hill E-MTB",
+          days: "5 days",
+          elevation: "3,210m",
+          maxGroup: "Max 10",
+          desc: "Same legendary trails, less vertical suffering. Our Bosch-powered full suspension e-MTBs carry you cleanly up to panoramic views.",
+          price: "$680",
+          img: "https://images.unsplash.com/photo-1520637736862-4d197d17c93a?w=700&q=80",
+        },
+      ];
+
+      // ══════════════════════════════════════════════════════════════
+      //  CONCURRENT FILTER & VIEWPORT RENDERING CORE
+      // ══════════════════════════════════════════════════════════════
+      let currentFilters = {
+        activity: "all",
+        difficulty: "all",
+      };
+
+      const bodyElement = document.body;
+      const gridElement = document.getElementById("catalogGrid");
+      const counterElement = document.getElementById("counterTarget");
+      const emptyStateElement = document.getElementById("emptyStateViewport");
+
+      function evaluateRenderPipeline() {
+        // Clear previous generated item cards safely preserving empty state blueprint
+        const cards = gridElement.querySelectorAll(".pkg-card");
+        cards.forEach((card) => card.remove());
+
+        // Run filter criteria tracking loop
+        const compiledSelection = routesDatabase.filter((route) => {
+          const activityMatches =
+            currentFilters.activity === "all" ||
+            route.activity === currentFilters.activity;
+          const difficultyMatches =
+            currentFilters.difficulty === "all" ||
+            route.difficulty === currentFilters.difficulty;
+          return activityMatches && difficultyMatches;
+        });
+
+        // Render Execution
+        if (compiledSelection.length === 0) {
+          emptyStateElement.classList.add("active");
+        } else {
+          emptyStateElement.classList.remove("active");
+
+          // Inject populated card elements
+          compiledSelection.forEach((item) => {
+            const cardHtml = `
+        <div class="pkg-card" data-route-id="${item.id}">
+          <div class="pkg-img">
+            <img src="${item.img}" alt="${item.name}" loading="lazy">
+            <span class="pkg-badge ${item.difficulty}">${item.badgeLabel}</span>
+          </div>
+          <div class="pkg-body">
+            <div class="meta-top-block">
+              <div class="pkg-meta">
+                <span>📅 ${item.days}</span>
+                <span>🏔️ ${item.elevation}</span>
+                <span>👥 ${item.maxGroup}</span>
+              </div>
+              <h3 class="pkg-name">${item.name}</h3>
+              <p class="pkg-desc">${item.desc}</p>
+            </div>
+            <div class="pkg-footer">
+              <div class="pkg-price">
+                <span class="from">From</span>
+                <span class="amount">${item.price}</span>
+              </div>
+              <a href="package-ebc.html" class="pkg-link">Explore Route →</a>
+            </div>
+          </div>
+        </div>
+      `;
+            gridElement.insertAdjacentHTML("beforeend", cardHtml);
+          });
+
+          // GSAP clean card staggering entrance cascade
+          gsap.from(gridElement.querySelectorAll(".pkg-card"), {
+            opacity: 0,
+            y: 16,
+            duration: 0.4,
+            stagger: 0.04,
+            ease: "power2.out",
+          });
+        }
+
+        // Update text metric counter
+        counterElement.innerHTML = `Showing <span>${compiledSelection.length}</span> of ${routesDatabase.length} routes`;
+      }
+
+      // ══════════════════════════════════════════════════════════════
+      //  UI EVENT TRACK ATTACHMENTS
+      // ══════════════════════════════════════════════════════════════
+      document.querySelectorAll(".filter-btn").forEach((button) => {
+        button.addEventListener("click", function () {
+          const targetTrack = this.getAttribute("data-filter-type");
+          const selectionValue = this.getAttribute("data-value");
+
+          // Clear sibling button layouts within row context
+          this.parentElement
+            .querySelectorAll(".filter-btn")
+            .forEach((btn) => btn.classList.remove("active"));
+          this.classList.add("active");
+
+          // Commit state adjustment parameters
+          currentFilters[targetTrack] = selectionValue;
+
+          // Smooth Viewport Atmospheric shifts mapped to choice paths
+          if (targetTrack === "activity") {
+            bodyElement.classList.remove("state-trekking", "state-mtb");
+            if (selectionValue !== "all") {
+              bodyElement.classList.add(`state-${selectionValue}`);
+            }
+          }
+
+          evaluateRenderPipeline();
+        });
+      });
+
+      // ══════════════════════════════════════════════════════════════
+      //  THEME CONTROLLER ENGINE (LOCALSTORAGE INTEGRATED)
+      // ══════════════════════════════════════════════════════════════
+      const themeToggleBtn = document.getElementById("themeToggleBtn");
+      const htmlEl = document.documentElement;
+
+      const currentTheme = localStorage.getItem("theme") || "dark";
+      htmlEl.className = currentTheme;
+      themeToggleBtn.textContent = currentTheme === "dark" ? "☀️" : "🌙";
+
+      themeToggleBtn.addEventListener("click", () => {
+        const targetTheme = htmlEl.classList.contains("dark")
+          ? "light"
+          : "dark";
+        htmlEl.className = targetTheme;
+        localStorage.setItem("theme", targetTheme);
+        themeToggleBtn.textContent = targetTheme === "dark" ? "☀️" : "🌙";
+      });
+
+      // Bootstrap Pipeline Run setup
+      window.addEventListener("DOMContentLoaded", evaluateRenderPipeline);
+    </script>
+  </body>
+</html>

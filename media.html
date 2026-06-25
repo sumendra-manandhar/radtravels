@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expedition Archive — Yeti Trails</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <!-- Tailwind v4 Play CDN Script -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style type="text/tailwindcss">
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* ══ CORE VARIABLES & PALETTES ══ */
+      :root {
+        --saffron: #e8870a;
+        --pine: #1e3a2f;
+        --ice: #c8dde8;
+        --red: #c0392b;
+        --transition-speed: 0.4s;
+      }
+
+      /* Alpine Dark Mode Archetype */
+      html.dark {
+        --snow: #f5f2ec;
+        --earth: #1a1208;
+        --mist: #8a9ba8;
+        --card-bg: rgba(245, 242, 236, 0.04);
+        --border: rgba(245, 242, 236, 0.08);
+        --nav-blend: rgba(26, 18, 8, 0.94);
+      }
+
+      /* Mountain Light Mode Archetype */
+      html.light {
+        --snow: #1a1208;
+        --earth: #faf9f5;
+        --mist: #5a6b78;
+        --card-bg: rgba(26, 18, 8, 0.04);
+        --border: rgba(26, 18, 8, 0.08);
+        --nav-blend: rgba(250, 249, 245, 0.94);
+      }
+
+      body {
+        background: var(--earth);
+        color: var(--snow);
+        font-family: "Inter", sans-serif;
+        font-weight: 300;
+        overflow-x: hidden;
+        transition:
+          background var(--transition-speed) ease,
+          color var(--transition-speed) ease;
+        padding-top: 80px;
+      }
+
+      /* ══ NAV ══ */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 200;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.2rem 3rem;
+        background: var(--nav-blend);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border);
+        transition:
+          background var(--transition-speed),
+          border-color var(--transition-speed);
+      }
+      .logo {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 1.25rem;
+        color: var(--snow);
+        text-decoration: none;
+        letter-spacing: -0.02em;
+      }
+      .logo span {
+        color: var(--saffron);
+      }
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+      }
+      .nav-link {
+        font-size: 0.78rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--mist);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .nav-link:hover,
+      .nav-link.active {
+        color: var(--snow);
+      }
+
+      .theme-toggle {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        color: var(--snow);
+        cursor: pointer;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        transition:
+          background 0.2s,
+          border-color 0.2s;
+      }
+      .theme-toggle:hover {
+        border-color: var(--saffron);
+      }
+
+      /* ══ HEADER ══ */
+      .gallery-header {
+        max-width: 1400px;
+        margin: 4rem auto 2rem;
+        padding: 0 3rem;
+      }
+      .sec-eyebrow {
+        font-size: 0.7rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--saffron);
+        margin-bottom: 0.7rem;
+      }
+      .gallery-title {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: clamp(2.5rem, 5vw, 4.5rem);
+        line-height: 1;
+        letter-spacing: -0.03em;
+        margin-bottom: 1rem;
+      }
+
+      /* ══ FILTER HUB BAR ══ */
+      .filter-container {
+        max-width: 1400px;
+        margin: 0 auto 3rem;
+        padding: 0 3rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 2rem;
+        flex-wrap: wrap;
+      }
+      .filter-tabs {
+        display: flex;
+        gap: 0.8rem;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        padding: 0.4rem;
+        border-radius: 30px;
+        transition:
+          background var(--transition-speed),
+          border-color var(--transition-speed);
+      }
+      .filter-btn {
+        background: none;
+        border: none;
+        color: var(--mist);
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 0.82rem;
+        letter-spacing: 0.05em;
+        padding: 0.5rem 1.4rem;
+        border-radius: 20px;
+        cursor: pointer;
+        transition:
+          color 0.2s,
+          background 0.2s;
+      }
+      .filter-btn:hover {
+        color: var(--snow);
+      }
+      .filter-btn.active {
+        background: var(--saffron);
+        color: #1a1208;
+      }
+
+      .gallery-stats {
+        font-size: 0.8rem;
+        color: var(--mist);
+        font-weight: 500;
+      }
+      .gallery-stats span {
+        color: var(--saffron);
+        font-weight: 700;
+      }
+
+      /* ══ GRID & ALBUM CARD LOGIC ══ */
+      .gallery-wrapper {
+        max-width: 1400px;
+        margin: 0 auto 6rem;
+        padding: 0 3rem;
+      }
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+
+      .archive-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        overflow: hidden;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        transition:
+          transform 0.4s cubic-bezier(0.2, 1, 0.2, 1),
+          border-color 0.3s,
+          background var(--transition-speed);
+      }
+      .archive-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(232, 135, 10, 0.4);
+      }
+
+      /* Inline Dynamic Album Viewer */
+      .media-viewport {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4/3;
+        overflow: hidden;
+        background: rgba(0, 0, 0, 0.2);
+      }
+      .slides-wrapper {
+        display: flex;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+      }
+      .slides-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        flex-shrink: 0;
+        cursor: pointer;
+      }
+
+      /* Category & Multi-counter Badges */
+      .type-badge {
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+        z-index: 10;
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 0.62rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 0.3rem 0.7rem;
+        border-radius: 2px;
+        color: #fff;
+      }
+      .type-badge.trek {
+        background: var(--pine);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .type-badge.mtb {
+        background: var(--red);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .album-count-badge {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        z-index: 10;
+        font-size: 0.68rem;
+        font-weight: 600;
+        background: rgba(26, 18, 8, 0.75);
+        backdrop-filter: blur(4px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        color: #fff;
+        padding: 0.3rem 0.6rem;
+        border-radius: 30px;
+      }
+
+      /* Micro-Navigation Controls within Cards */
+      .card-nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 15;
+        background: rgba(26, 18, 8, 0.6);
+        backdrop-filter: blur(4px);
+        border: none;
+        color: #fff;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        opacity: 0;
+        transition:
+          opacity 0.2s,
+          background 0.2s;
+        font-size: 0.75rem;
+      }
+      .archive-card:hover .card-nav-btn {
+        opacity: 1;
+      }
+      .card-nav-btn:hover {
+        background: var(--saffron);
+        color: #1a1208;
+      }
+      .card-nav-btn.prev {
+        left: 0.75rem;
+      }
+      .card-nav-btn.next {
+        right: 0.75rem;
+      }
+
+      /* Card Metadata */
+      .card-meta {
+        padding: 1.2rem;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .meta-top h3 {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 1.1rem;
+        letter-spacing: -0.01em;
+        margin-bottom: 0.4rem;
+        color: var(--snow);
+      }
+      .meta-loc {
+        font-size: 0.75rem;
+        color: var(--mist);
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+        margin-bottom: 0.8rem;
+      }
+      .meta-desc {
+        font-size: 0.82rem;
+        line-height: 1.5;
+        color: var(--snow);
+        opacity: 0.7;
+      }
+      .meta-footer {
+        margin-top: 1.2rem;
+        padding-top: 0.8rem;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.72rem;
+        color: var(--mist);
+        transition: border-color var(--transition-speed);
+      }
+      .metrics-row {
+        display: flex;
+        gap: 0.8rem;
+      }
+      .metric-pill {
+        display: flex;
+        align-items: center;
+        gap: 0.2rem;
+      }
+
+      /* ══ ADVANCED SYSTEM LIGHTBOX (SLIDESHOW HARNESS) ══ */
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 500;
+        background: rgba(18, 12, 8, 0.98);
+        backdrop-filter: blur(25px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+      }
+      .lightbox.active {
+        opacity: 1;
+        pointer-events: all;
+      }
+
+      .lightbox-main-stage {
+        position: relative;
+        width: 85vw;
+        height: 60vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .lightbox-main-stage img {
+        max-width: 100%;
+        max-height: 100%;
+        border-radius: 4px;
+        object-fit: contain;
+      }
+
+      .lightbox-control {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #fff;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        transition:
+          background 0.2s,
+          border-color 0.2s;
+      }
+      .lightbox-control:hover {
+        background: var(--saffron);
+        border-color: var(--saffron);
+        color: #1a1208;
+      }
+      .lightbox-control.prev {
+        left: -4rem;
+      }
+      .lightbox-control.next {
+        right: -4rem;
+      }
+
+      /* Thumbnail Strips */
+      .lightbox-thumbs-filmstrip {
+        display: flex;
+        gap: 0.6rem;
+        margin-top: 1.5rem;
+        max-width: 85vw;
+        overflow-x: auto;
+        padding-bottom: 0.5rem;
+      }
+      .thumb-node {
+        width: 64px;
+        height: 48px;
+        object-fit: cover;
+        border-radius: 2px;
+        cursor: pointer;
+        opacity: 0.4;
+        transition:
+          opacity 0.2s,
+          border-color 0.2s;
+        border: 2px solid transparent;
+        flex-shrink: 0;
+      }
+      .thumb-node.active {
+        opacity: 1;
+        border-color: var(--saffron);
+      }
+
+      .lightbox-caption-panel {
+        width: 100%;
+        max-width: 85vw;
+        margin-top: 1rem;
+        text-align: left;
+        color: #f5f2ec;
+      }
+      .lightbox-title {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 1.2rem;
+        color: var(--saffron);
+      }
+      .lightbox-desc {
+        font-size: 0.88rem;
+        opacity: 0.8;
+        margin-top: 0.2rem;
+        line-height: 1.5;
+      }
+
+      .lightbox-close {
+        position: absolute;
+        top: 2rem;
+        right: 2rem;
+        background: none;
+        border: 1px solid rgba(245, 242, 236, 0.2);
+        color: #f5f2ec;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 1.2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .lightbox-close:hover {
+        border-color: #f5f2ec;
+      }
+
+      /* ══ FOOTER ══ */
+      footer {
+        padding: 2.5rem 3rem;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.78rem;
+        color: var(--mist);
+      }
+
+      @media (max-width: 1200px) {
+        .lightbox-control.prev {
+          left: 1rem;
+        }
+        .lightbox-control.next {
+          right: 1rem;
+        }
+      }
+      @media (max-width: 1024px) {
+        .gallery-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 768px) {
+        nav {
+          padding: 1rem 1.5rem;
+        }
+        .gallery-header,
+        .filter-container,
+        .gallery-wrapper {
+          padding: 0 1.5rem;
+        }
+        .gallery-grid {
+          grid-template-columns: 1fr;
+        }
+        .filter-container {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 1rem;
+        }
+        .filter-tabs {
+          width: 100%;
+          overflow-x: auto;
+        }
+        footer {
+          flex-direction: column;
+          gap: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <!-- <body> -->
+  <body class="bg-snow text-earth font-inter font-light overflow-x-hidden">
+    <!-- NAV -->
+    <nav
+      id="nav"
+      class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-6 md:px-12 py-6"
+    >
+      <div class="max-w-7xl mx-auto flex items-center justify-between w-full">
+        <a
+          href="#"
+          id="nav-logo"
+          class="font-syne font-extrabold text-xl tracking-tight drop-shadow-md transition-colors"
+          >Yeti<span class="text-saffron">Trails</span></a
+        >
+        <ul
+          id="nav-links"
+          class="hidden md:flex items-center gap-10 list-none drop-shadow-sm transition-colors"
+        >
+          <li>
+            <a
+              href="index.html"
+              class="text-[0.82rem] tracking-widest uppercase font-medium opacity-80 hover:opacity-100 transition-opacity"
+              >Home</a
+            >
+          </li>
+          <li>
+            <a
+              href="about.html"
+              class="text-[0.82rem] tracking-widest uppercase font-medium opacity-80 hover:opacity-100 transition-opacity"
+              >About Us</a
+            >
+          </li>
+          <li>
+            <a
+              href="expeditions.html"
+              class="text-[0.82rem] tracking-widest uppercase font-medium opacity-80 hover:opacity-100 transition-opacity"
+              >Expeditions</a
+            >
+          </li>
+          <li>
+            <a
+              href="media.html"
+              class="text-[0.82rem] tracking-widest uppercase font-medium opacity-80 hover:opacity-100 transition-opacity"
+              >Media</a
+            >
+          </li>
+          <li>
+            <a
+              href="contact.html"
+              class="text-[0.82rem] tracking-widest uppercase font-medium opacity-80 hover:opacity-100 transition-opacity"
+              >Get In Touch</a
+            >
+          </li>
+          <li>
+            <a
+              href="faq.html"
+              class="text-[0.82rem] tracking-widest uppercase font-medium opacity-80 hover:opacity-100 transition-opacity"
+              >FAQ</a
+            >
+          </li>
+          <button class="theme-toggle" id="themeToggleBtn">☀️</button>
+        </ul>
+      </div>
+    </nav>
+    <!-- <nav>
+      <a href="#" class="logo">Yeti<span>Trails</span></a>
+      <div class="nav-right">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="expeditions.html" class="nav-link">Expeditions</a>
+        <a href="media.html" class="nav-link active">Media</a>
+        <a href="contact.html" class="nav-link">Get In Touch</a>
+        <button class="theme-toggle" id="themeToggleBtn">☀️</button>
+      </div>
+    </nav> -->
+
+    <header class="gallery-header">
+      <span class="sec-eyebrow">Visual Logbook</span>
+      <h1 class="gallery-title">Field Records &<br />Trail Chapters.</h1>
+    </header>
+
+    <div class="filter-container">
+      <div class="filter-tabs">
+        <button class="filter-btn active" data-filter="all">All Albums</button>
+        <button class="filter-btn" data-filter="trek">Trekking</button>
+        <button class="filter-btn" data-filter="mtb">MTB Tracks</button>
+      </div>
+      <div class="gallery-stats" id="counterEl">
+        Showing <span>0</span> of 0 albums
+      </div>
+    </div>
+
+    <main class="gallery-wrapper">
+      <div class="gallery-grid" id="gridContainer">
+        <!-- Dynamic compiled output -->
+      </div>
+    </main>
+
+    <footer>
+      <a href="#" class="logo" style="font-size: 1.1rem"
+        >Yeti<span>Trails</span></a
+      >
+      <span>© 2026 YetiTrails · Kathmandu, Nepal</span>
+    </footer>
+
+    <!-- ── OVERHAULED SLIDESHOW MULTI-IMAGE LIGHTBOX ── -->
+    <div class="lightbox" id="lightbox">
+      <button class="lightbox-close" id="lbClose">✕</button>
+
+      <div class="lightbox-main-stage">
+        <button class="lightbox-control prev" id="lbPrev">◀</button>
+        <img src="" id="lbImg" alt="Focused view" />
+        <button class="lightbox-control next" id="lbNext">▶</button>
+      </div>
+
+      <div class="lightbox-thumbs-filmstrip" id="lbFilmstrip">
+        <!-- Mini thumbnails render dynamically -->
+      </div>
+
+      <div class="lightbox-caption-panel">
+        <div class="lightbox-title" id="lbTitle"></div>
+        <div class="lightbox-desc" id="lbDesc"></div>
+      </div>
+    </div>
+
+    <script>
+      // ══════════════════════════════════════════════════════════════
+      //  MULTI-IMAGE ALBUM REPOSITORY DATA DATA STRUCTURE
+      // ══════════════════════════════════════════════════════════════
+      const galleryItems = [
+        {
+          id: 1,
+          type: "trek",
+          title: "Ama Dablam Base Camp Ridge",
+          location: "Khumbu Region",
+          date: "Oct 2025",
+          desc: "High altitude ridge lines heading up past baseline camps toward lower technical routes.",
+          images: [
+            "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1200&q=85",
+            "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=85",
+            "https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?w=1200&q=85",
+          ],
+          metrics: { primary: "4,600m", secondary: "12 km" },
+        },
+        {
+          id: 2,
+          type: "mtb",
+          title: "Phulchowki Downhill Descent",
+          location: "Kathmandu Valley Rim",
+          date: "Mar 2026",
+          desc: "Navigating slick single-track rock segments through dense cloud forest oak bands.",
+          images: [
+            "https://images.unsplash.com/photo-1516939884455-1445c8652f83?w=1200&q=85",
+            "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1200&q=85",
+            "https://images.unsplash.com/photo-1502126324834-38f8e02d7160?w=1200&q=85",
+          ],
+          metrics: { primary: "-1,200m", secondary: "14 km" },
+        },
+        {
+          id: 3,
+          type: "trek",
+          title: "Gokyo Ri Summit Panorama",
+          location: "Sagarmatha National Park",
+          date: "Nov 2025",
+          desc: "A freezing dawn climb up Gokyo Ri overlooking the Ngozumpa Glacier system.",
+          images: [
+            "https://images.unsplash.com/photo-1526080652727-5b77f74eacd2?w=1200&q=85",
+            "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=85",
+          ],
+          metrics: { primary: "5,357m", secondary: "8h Loop" },
+        },
+        {
+          id: 4,
+          type: "mtb",
+          title: "Mustang High-Desert Tracking",
+          location: "Upper Mustang Corridor",
+          date: "Apr 2026",
+          desc: "Battling sandstorms and afternoon headwinds across canyon shelves and wide-open flats.",
+          images: [
+            "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=85",
+            "https://images.unsplash.com/photo-1501555088652-021faa106b9b?w=1200&q=85",
+            "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?w=1200&q=85",
+            "https://images.unsplash.com/photo-1470240731273-7821a6eeb6bd?w=1200&q=85",
+          ],
+          metrics: { primary: "3,800m", secondary: "45 km" },
+        },
+      ];
+
+      // State Engines
+      let activeAlbum = null;
+      let activePhotoIndex = 0;
+      const cardPositions = {}; // Tracks current index per card view pipeline
+
+      // ══════════════════════════════════════════════════════════════
+      //  DYNAMIC MAIN BUILD ENGINE
+      // ══════════════════════════════════════════════════════════════
+      const gridContainer = document.getElementById("gridContainer");
+      const counterEl = document.getElementById("counterEl");
+
+      function buildGalleryGrid(itemsToRender) {
+        gridContainer.innerHTML = itemsToRender
+          .map((item) => {
+            // Keep track of internal slider indices if not initialized
+            if (cardPositions[item.id] === undefined)
+              cardPositions[item.id] = 0;
+
+            const count = item.images.length;
+
+            return `
+      <div class="archive-card" data-id="${item.id}">
+        <div class="media-viewport">
+          <span class="type-badge ${item.type}">${item.type === "trek" ? "🏔️ Trek" : "⚡ MTB"}</span>
+          <span class="album-count-badge">🗂️ ${count} Photos</span>
+          
+          <button class="card-nav-btn prev" onclick="shiftCardImage(${item.id}, -1, event)">◀</button>
+          
+          <div class="slides-wrapper" id="slider-${item.id}" style="transform: translateX(0%);">
+            ${item.images
+              .map(
+                (src, index) => `
+              <img src="${src}" alt="${item.title}" onclick="launchSlideshow(${item.id}, ${index})">
+            `,
+              )
+              .join("")}
+          </div>
+          
+          <button class="card-nav-btn next" onclick="shiftCardImage(${item.id}, 1, event)">▶</button>
+        </div>
+        <div class="card-meta">
+          <div class="meta-top">
+            <h3>${item.title}</h3>
+            <div class="meta-loc"><span>📍</span> ${item.location}</div>
+            <p class="meta-desc">${item.desc}</p>
+          </div>
+          <div class="meta-footer">
+            <div class="metrics-row">
+              <div class="metric-pill"><span>📈</span> <strong>${item.metrics.primary}</strong></div>
+              <div class="metric-pill"><span>🏁</span> <strong>${item.metrics.secondary}</strong></div>
+            </div>
+            <div class="date-stamp">${item.date}</div>
+          </div>
+        </div>
+      </div>
+    `;
+          })
+          .join("");
+
+        counterEl.innerHTML = `Showing <span>${itemsToRender.length}</span> of ${galleryItems.length} albums`;
+        gsap.from(".archive-card", {
+          opacity: 0,
+          y: 20,
+          duration: 0.4,
+          stagger: 0.05,
+          ease: "power2.out",
+        });
+      }
+
+      // Inline card inline navigation shifting
+      window.shiftCardImage = function (albumId, direction, event) {
+        event.stopPropagation();
+        const album = galleryItems.find((a) => a.id === albumId);
+        if (!album) return;
+
+        let newIdx = cardPositions[albumId] + direction;
+        if (newIdx < 0) newIdx = album.images.length - 1;
+        if (newIdx >= album.images.length) newIdx = 0;
+
+        cardPositions[albumId] = newIdx;
+        const slider = document.getElementById(`slider-${albumId}`);
+        if (slider) {
+          slider.style.transform = `translateX(-${newIdx * 100}%)`;
+        }
+      };
+
+      // Filter Coordination Switchboard
+      document.querySelectorAll(".filter-btn").forEach((button) => {
+        button.addEventListener("click", () => {
+          document
+            .querySelectorAll(".filter-btn")
+            .forEach((btn) => btn.classList.remove("active"));
+          button.classList.add("active");
+          const target = button.getAttribute("data-filter");
+          buildGalleryGrid(
+            target === "all"
+              ? galleryItems
+              : galleryItems.filter((i) => i.type === target),
+          );
+        });
+      });
+
+      // ══════════════════════════════════════════════════════════════
+      //  LIGHTBOX DIALOG / SLIDESHOW CONTROLLER SYSTEM
+      // ══════════════════════════════════════════════════════════════
+      const lightbox = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbTitle = document.getElementById("lbTitle");
+      const lbDesc = document.getElementById("lbDesc");
+      const lbFilmstrip = document.getElementById("lbFilmstrip");
+
+      window.launchSlideshow = function (albumId, startIdx) {
+        activeAlbum = galleryItems.find((a) => a.id === albumId);
+        if (!activeAlbum) return;
+
+        activePhotoIndex = startIdx;
+        lightbox.classList.add("active");
+        syncLightboxState();
+      };
+
+      function syncLightboxState() {
+        if (!activeAlbum) return;
+
+        const currentImgUrl = activeAlbum.images[activePhotoIndex];
+
+        // Set Main Content
+        lbImg.src = currentImgUrl;
+        lbTitle.textContent = `${activeAlbum.title} — File [${activePhotoIndex + 1}/${activeAlbum.images.length}]`;
+        lbDesc.textContent = activeAlbum.desc;
+
+        // Re-render structural thumbnail tray
+        lbFilmstrip.innerHTML = activeAlbum.images
+          .map(
+            (imgSrc, idx) => `
+    <img src="${imgSrc}" class="thumb-node ${idx === activePhotoIndex ? "active" : ""}" onclick="jumpToPhoto(${idx})">
+  `,
+          )
+          .join("");
+
+        // Center active thumb into visibility viewport
+        const targetThumb = lbFilmstrip.children[activePhotoIndex];
+        if (targetThumb)
+          targetThumb.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest",
+            inline: "center",
+          });
+
+        // GSAP clean entrance flicker protection
+        gsap.fromTo(
+          lbImg,
+          { opacity: 0.85, scale: 0.99 },
+          { opacity: 1, scale: 1, duration: 0.25, ease: "power1.out" },
+        );
+      }
+
+      window.jumpToPhoto = function (idx) {
+        activePhotoIndex = idx;
+        syncLightboxState();
+      };
+
+      function stepSlideshow(direction) {
+        if (!activeAlbum) return;
+        activePhotoIndex += direction;
+        if (activePhotoIndex < 0)
+          activePhotoIndex = activeAlbum.images.length - 1;
+        if (activePhotoIndex >= activeAlbum.images.length) activePhotoIndex = 0;
+        syncLightboxState();
+      }
+
+      // Lightbox Bound Event Handlers
+      document
+        .getElementById("lbPrev")
+        .addEventListener("click", () => stepSlideshow(-1));
+      document
+        .getElementById("lbNext")
+        .addEventListener("click", () => stepSlideshow(1));
+      document
+        .getElementById("lbClose")
+        .addEventListener("click", () => lightbox.classList.remove("active"));
+
+      lightbox.addEventListener("click", (e) => {
+        if (
+          e.target === lightbox ||
+          e.target.classList.contains("lightbox-main-stage")
+        )
+          lightbox.classList.remove("active");
+      });
+
+      // Keyboard Navigation Hooks
+      window.addEventListener("keydown", (e) => {
+        if (!lightbox.classList.contains("active")) return;
+        if (e.key === "Escape") lightbox.classList.remove("active");
+        if (e.key === "ArrowRight") stepSlideshow(1);
+        if (e.key === "ArrowLeft") stepSlideshow(-1);
+      });
+
+      // ══════════════════════════════════════════════════════════════
+      //  THEME TOGGLE SYSTEM
+      // ══════════════════════════════════════════════════════════════
+      const themeToggleBtn = document.getElementById("themeToggleBtn");
+      const htmlEl = document.documentElement;
+      const savedTheme = localStorage.getItem("theme") || "dark";
+      htmlEl.className = savedTheme;
+      themeToggleBtn.textContent = savedTheme === "dark" ? "☀️" : "🌙";
+
+      themeToggleBtn.addEventListener("click", () => {
+        const nextTheme = htmlEl.classList.contains("dark") ? "light" : "dark";
+        htmlEl.className = nextTheme;
+        localStorage.setItem("theme", nextTheme);
+        themeToggleBtn.textContent = nextTheme === "dark" ? "☀️" : "🌙";
+      });
+
+      // Primary Render Engine Launch
+      buildGalleryGrid(galleryItems);
+    </script>
+  </body>
+</html>

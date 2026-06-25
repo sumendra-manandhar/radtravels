@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Get In Touch — Yeti Trails</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <!-- Tailwind v4 Play CDN Script -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style type="text/tailwindcss">
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* ══ CORE VARIABLES & PALETTES ══ */
+      :root {
+        --saffron: #e8870a;
+        --pine: #1e3a2f;
+        --ice: #c8dde8;
+        --red: #c0392b;
+        --transition-speed: 0.4s;
+      }
+
+      /* Alpine Dark Mode Archetype */
+      html.dark {
+        --snow: #f5f2ec;
+        --earth: #1a1208;
+        --mist: #8a9ba8;
+        --card-bg: rgba(245, 242, 236, 0.04);
+        --border: rgba(245, 242, 236, 0.08);
+        --nav-blend: rgba(26, 18, 8, 0.94);
+        --input-bg: rgba(26, 18, 8, 0.4);
+      }
+
+      /* Mountain Light Mode Archetype */
+      html.light {
+        --snow: #1a1208;
+        --earth: #faf9f5;
+        --mist: #5a6b78;
+        --card-bg: rgba(26, 18, 8, 0.04);
+        --border: rgba(26, 18, 8, 0.08);
+        --nav-blend: rgba(250, 249, 245, 0.94);
+        --input-bg: #fff;
+      }
+
+      body {
+        background: var(--earth);
+        color: var(--snow);
+        font-family: "Inter", sans-serif;
+        font-weight: 300;
+        overflow-x: hidden;
+        transition:
+          background var(--transition-speed) ease,
+          color var(--transition-speed) ease;
+        padding-top: 80px;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      /* ══ NAV ══ */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 200;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.2rem 3rem;
+        background: var(--nav-blend);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border);
+        transition:
+          background var(--transition-speed),
+          border-color var(--transition-speed);
+      }
+      .logo {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 1.25rem;
+        color: var(--snow);
+        text-decoration: none;
+        letter-spacing: -0.02em;
+      }
+      .logo span {
+        color: var(--saffron);
+      }
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+      }
+      .nav-link {
+        font-size: 0.78rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--mist);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .nav-link:hover,
+      .nav-link.active {
+        color: var(--snow);
+      }
+
+      .theme-toggle {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        color: var(--snow);
+        cursor: pointer;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        transition:
+          background 0.2s,
+          border-color 0.2s;
+      }
+      .theme-toggle:hover {
+        border-color: var(--saffron);
+      }
+
+      /* ══ CONTACT LAYOUT CONFIG ══ */
+      .contact-wrapper {
+        max-width: 1400px;
+        width: 100%;
+        margin: 4rem auto 6rem;
+        padding: 0 3rem;
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 5rem;
+        flex-grow: 1;
+      }
+
+      .sec-eyebrow {
+        font-size: 0.7rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--saffron);
+        margin-bottom: 0.7rem;
+        display: block;
+      }
+      .contact-title {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: clamp(2.5rem, 4.5vw, 4rem);
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        margin-bottom: 2rem;
+      }
+      .contact-lead {
+        font-size: 1.05rem;
+        line-height: 1.6;
+        color: var(--mist);
+        margin-bottom: 3rem;
+        max-width: 500px;
+      }
+
+      /* Info Blocks */
+      .info-directory {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+      }
+      .info-node h4 {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--saffron);
+        margin-bottom: 0.4rem;
+      }
+      .info-node p,
+      .info-node a {
+        font-size: 1.15rem;
+        font-weight: 400;
+        color: var(--snow);
+        text-decoration: none;
+      }
+      .info-node a:hover {
+        color: var(--saffron);
+        text-decoration: underline;
+      }
+
+      .social-strip {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1rem;
+        flex-wrap: wrap;
+      }
+      .social-badge {
+        font-size: 0.8rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding: 0.5rem 1rem;
+        border-radius: 4px;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        color: var(--snow);
+        text-decoration: none;
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+      }
+      .social-badge:hover {
+        border-color: var(--saffron);
+        background: rgba(232, 135, 10, 0.05);
+      }
+
+      /* ══ FORM INTERACTIVE LAYOUT ══ */
+      .contact-form-panel {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        padding: 3.5rem;
+        border-radius: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        height: max-content;
+        transition:
+          background var(--transition-speed),
+          border-color var(--transition-speed);
+      }
+      .form-row-split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+      }
+      .input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        position: relative;
+      }
+
+      .input-group label {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--snow);
+        opacity: 0.8;
+      }
+      .input-group input,
+      .input-group textarea {
+        background: var(--input-bg);
+        border: 1px solid var(--border);
+        color: var(--snow);
+        font-family: "Inter", sans-serif;
+        font-size: 0.92rem;
+        padding: 1rem;
+        border-radius: 4px;
+        outline: none;
+        width: 100%;
+        transition:
+          border-color 0.3s,
+          background var(--transition-speed);
+      }
+      .input-group input:focus,
+      .input-group textarea:focus {
+        border-color: var(--saffron);
+      }
+
+      .submit-btn {
+        background: var(--saffron);
+        color: #1a1208;
+        border: none;
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 1.2rem;
+        border-radius: 4px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-top: 1rem;
+        transition:
+          opacity 0.2s,
+          transform 0.2s;
+      }
+      .submit-btn:hover {
+        opacity: 0.95;
+        transform: translateY(-1px);
+      }
+
+      /* Form Success State Screen Overlay */
+      .success-overlay {
+        position: absolute;
+        inset: 0;
+        background: var(--nav-blend);
+        backdrop-filter: blur(10px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 2rem;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+        z-index: 10;
+        border-radius: 8px;
+      }
+      .success-overlay.active {
+        opacity: 1;
+        pointer-events: all;
+      }
+      .success-overlay h3 {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 1.8rem;
+        margin-bottom: 0.5rem;
+      }
+
+      /* ══ FOOTER ══ */
+      footer {
+        padding: 2.5rem 3rem;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.78rem;
+        color: var(--mist);
+        transition: border-color var(--transition-speed);
+        margin-top: auto;
+      }
+
+      /* ══ RESPONSIVE BREAKPOINTS ══ */
+      @media (max-width: 1024px) {
+        .contact-wrapper {
+          grid-template-columns: 1fr;
+          gap: 4rem;
+          margin: 2rem auto 4rem;
+        }
+        .contact-form-panel {
+          padding: 2.5rem;
+        }
+      }
+      @media (max-width: 768px) {
+        nav {
+          padding: 1rem 1.5rem;
+        }
+        .contact-wrapper {
+          padding: 0 1.5rem;
+        }
+        .form-row-split {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+        footer {
+          flex-direction: column;
+          gap: 1rem;
+          text-align: center;
+          padding: 2rem 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <!-- <body> -->
+  <body class="bg-snow text-earth font-inter font-light overflow-x-hidden">
+    <!-- NAV -->
+    <nav
+      id="nav"
+      class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-6 md:px-12 py-6"
+    >
+      <div class="max-w-7xl mx-auto flex items-center justify-between w-full">
+        <a
+          href="#"
+          id="nav-logo"
+          class="font-syne font-extrabold text-xl tracking-tight drop-shadow-md transition-colors"
+          >Yeti<span class="text-saffron">Trails</span></a
+        >
+        <ul
+          id="nav-links"
+          class="hidden md:flex items-center gap-10 list-none drop-shadow-sm transition-colors"
+        >
+          <li>
+            <a
+              href="index.html"
+              class="text-[0.82rem] tracking-widest uppercase font-medium opacity-80 hover:opacity-100 transition-opacity"
+              >Home</a
+            >
+          </li>
+          <li>
+            <a
+              href="about.html"
+              class="text-[0.82rem] tracking-widest uppercase font-medium opacity-80 hover:opacity-100 transition-opacity"
+              >About Us</a
+            >
+          </li>
+          <li>
+            <a
+              href="expeditions.html"
+              class="text-[0.82rem] tracking-widest uppercase font-medium opacity-80 hover:opacity-100 transition-opacity"
+              >Expeditions</a
+            >
+          </li>
+          <li>
+            <a
+              href="media.html"
+              class="text-[0.82rem] tracking-widest uppercase font-medium opacity-80 hover:opacity-100 transition-opacity"
+              >Media</a
+            >
+          </li>
+          <li>
+            <a
+              href="contact.html"
+              class="text-[0.82rem] tracking-widest uppercase font-medium opacity-80 hover:opacity-100 transition-opacity"
+              >Get In Touch</a
+            >
+          </li>
+          <li>
+            <a
+              href="faq.html"
+              class="text-[0.82rem] tracking-widest uppercase font-medium opacity-80 hover:opacity-100 transition-opacity"
+              >FAQ</a
+            >
+          </li>
+
+          <button class="theme-toggle" id="themeToggleBtn">☀️</button>
+        </ul>
+      </div>
+    </nav>
+    <!-- ── STICKY INTER-PAGE NAVIGATION ── -->
+    <!-- <nav>
+      <a href="#" class="logo">Yeti<span>Trails</span></a>
+      <div class="nav-right">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="package.html" class="nav-link">Package</a>
+        <a href="expeditions.html" class="nav-link active">Expeditions</a>
+        <a href="contact.html" class="nav-link">Get In Touch</a>
+        <button class="theme-toggle" id="themeToggleBtn">☀️</button>
+      </div>
+    </nav> -->
+
+    <!-- ── MAIN CONTACT COMPONENT SYSTEM ── -->
+    <main class="contact-wrapper">
+      <!-- Left Side: Conceptual Metadata & Information Links -->
+      <div class="contact-left" id="animateLeft">
+        <span class="sec-eyebrow">Communication Hub</span>
+        <h1 class="contact-title">Let's map out the next line.</h1>
+        <p class="contact-lead">
+          Whether coordinating backcountry routes, talking technical asset
+          management stack infrastructure, or sharing high-speed telemetry
+          lines—drop a message below.
+        </p>
+
+        <div class="info-directory">
+          <div class="info-node">
+            <h4>Base Coordinates</h4>
+            <p>Kathmandu, Nepal</p>
+          </div>
+
+          <div class="info-node">
+            <h4>Direct Route</h4>
+            <p>
+              <a href="mailto:sumendra@example.com">sumendra@example.com</a>
+            </p>
+          </div>
+
+          <div class="info-node">
+            <h4>Logs & Portals</h4>
+            <div class="social-strip">
+              <a href="#" class="social-badge" target="_blank">GitHub</a>
+              <a href="#" class="social-badge" target="_blank">LinkedIn</a>
+              <a href="#" class="social-badge" target="_blank">YouTube</a>
+              <a href="#" class="social-badge" target="_blank">Instagram</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Side: Interactive Input Field Panel -->
+      <div class="relative" id="animateRight">
+        <form
+          class="contact-form-panel"
+          id="contactForm"
+          onsubmit="handleFormSubmit(event)"
+        >
+          <div class="form-row-split">
+            <div class="input-group">
+              <label for="frmName">Your Name</label>
+              <input
+                type="text"
+                id="frmName"
+                required
+                placeholder="Pilot or Trekker"
+              />
+            </div>
+            <div class="input-group">
+              <label for="frmEmail">Email Address</label>
+              <input
+                type="email"
+                id="frmEmail"
+                required
+                placeholder="name@domain.com"
+              />
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="frmSubject">Topic / Objective</label>
+            <input
+              type="text"
+              id="frmSubject"
+              required
+              placeholder="e.g., Trail telemetry setup, project management sync"
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="frmMessage">Transmission Text</label>
+            <textarea
+              id="frmMessage"
+              rows="6"
+              required
+              placeholder="Outline the plan, coordinate lines, or log details..."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn" id="submitBtn">
+            <span>Send Transmission</span> ↗
+          </button>
+
+          <!-- Persistent Form Success Visual Mask -->
+          <div class="success-overlay" id="successOverlay">
+            <div class="text-5xl mb-4">🛰️</div>
+            <h3>Transmission Logged</h3>
+            <p class="text-sm opacity-70 max-width-[300px] mt-2">
+              Data packets successfully pushed. Clear lines ahead.
+            </p>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <!-- ── PERSISTENT GLOBAL FOOTER ── -->
+    <footer>
+      <a href="#" class="logo" style="font-size: 1.1rem"
+        >Yeti<span>Trails</span></a
+      >
+      <span>© 2026 YetiTrails · Kathmandu, Nepal</span>
+    </footer>
+
+    <script>
+      // ══════════════════════════════════════════════════════════════
+      //  FORM LOGIC INTERACTION ENGINE
+      // ══════════════════════════════════════════════════════════════
+      function handleFormSubmit(event) {
+        event.preventDefault();
+
+        const submitBtn = document.getElementById("submitBtn");
+        const overlay = document.getElementById("successOverlay");
+
+        // Visual Loading indicator shift
+        submitBtn.style.opacity = "0.6";
+        submitBtn.innerText = "Transmitting...";
+
+        // Simulated API stack roundtrip delay
+        setTimeout(() => {
+          overlay.classList.add("active");
+
+          // Animate success contents via GSAP
+          gsap.fromTo(
+            "#successOverlay > *",
+            { opacity: 0, y: 15 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.4,
+              stagger: 0.1,
+              ease: "power2.out",
+            },
+          );
+
+          // Optional form payload reset track
+          document.getElementById("contactForm").reset();
+        }, 1200);
+      }
+
+      // ══════════════════════════════════════════════════════════════
+      //  THEME CONTROLLER ENGINE (LOCALSTORAGE ATTACHED)
+      // ══════════════════════════════════════════════════════════════
+      const themeToggleBtn = document.getElementById("themeToggleBtn");
+      const htmlEl = document.documentElement;
+
+      const currentTheme = localStorage.getItem("theme") || "dark";
+      htmlEl.className = currentTheme;
+      themeToggleBtn.textContent = currentTheme === "dark" ? "☀️" : "🌙";
+
+      themeToggleBtn.addEventListener("click", () => {
+        const targetTheme = htmlEl.classList.contains("dark")
+          ? "light"
+          : "dark";
+        htmlEl.className = targetTheme;
+        localStorage.setItem("theme", targetTheme);
+        themeToggleBtn.textContent = targetTheme === "dark" ? "☀️" : "🌙";
+      });
+
+      // ══════════════════════════════════════════════════════════════
+      //  INITIAL MOUNT ENTRANCE ANIMATIONS
+      // ══════════════════════════════════════════════════════════════
+      window.addEventListener("DOMContentLoaded", () => {
+        gsap.from("#animateLeft > *", {
+          opacity: 0,
+          y: 20,
+          duration: 0.5,
+          stagger: 0.08,
+          ease: "power2.out",
+        });
+
+        gsap.from("#animateRight", {
+          opacity: 0,
+          x: 25,
+          duration: 0.6,
+          delay: 0.2,
+          ease: "power2.out",
+        });
+      });
+    </script>
+  </body>
+</html>

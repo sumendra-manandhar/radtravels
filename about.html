@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Crew & Mandate — Yeti Trails</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <!-- Tailwind v4 Play CDN Script -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style type="text/tailwindcss">
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* ══ SYSTEM DESIGN VARIABLES ══ */
+      :root {
+        --saffron: #e8870a;
+        --transition-speed: 0.6s;
+      }
+
+      /* Alpine Dark Mode Theme Matrix */
+      html.dark {
+        --snow: #f5f2ec;
+        --earth: #110d06;
+        --mist: #8a9ba8;
+        --card-bg: rgba(245, 242, 236, 0.03);
+        --border: rgba(245, 242, 236, 0.08);
+        --nav-blend: rgba(17, 13, 6, 0.92);
+        --all-bg: radial-gradient(circle at 50% -20%, #1e293b 0%, #110d06 70%);
+      }
+
+      /* Mountain Light Mode Theme Matrix */
+      html.light {
+        --snow: #1a1208;
+        --earth: #f5f4ef;
+        --mist: #5a6b78;
+        --card-bg: rgba(26, 18, 8, 0.03);
+        --border: rgba(26, 18, 8, 0.08);
+        --nav-blend: rgba(245, 244, 239, 0.92);
+        --all-bg: radial-gradient(circle at 50% -20%, #e2e8f0 0%, #f5f4ef 70%);
+      }
+
+      body {
+        background: var(--all-bg);
+        color: var(--snow);
+        font-family: "Inter", sans-serif;
+        font-weight: 300;
+        overflow-x: hidden;
+        padding-top: 90px;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        transition:
+          background var(--transition-speed) cubic-bezier(0.25, 1, 0.5, 1),
+          color var(--transition-speed) ease;
+      }
+
+      /* ── NAV STYLING ── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.4rem 3rem;
+        background: var(--nav-blend);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--border);
+      }
+      .logo {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 1.3rem;
+        letter-spacing: -0.02em;
+        color: var(--snow);
+        text-decoration: none;
+      }
+      .logo span {
+        color: var(--saffron);
+      }
+      .nav-links a {
+        color: var(--snow);
+        text-decoration: none;
+        font-size: 0.82rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        opacity: 0.7;
+        transition: opacity 0.2s;
+      }
+      .nav-links a:hover,
+      .nav-links a.active {
+        opacity: 1;
+      }
+      .nav-cta {
+        background: var(--saffron);
+        color: #1a1208 !important;
+        opacity: 1 !important;
+        padding: 0.55rem 1.4rem;
+        border-radius: 2px;
+        font-weight: 500;
+      }
+
+      .theme-toggle {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        color: var(--snow);
+        cursor: pointer;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* ── LAYOUT CONTAINER BASE ── */
+      .hub-wrapper {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 3rem;
+        width: 100%;
+      }
+      .sec-eyebrow {
+        font-size: 0.72rem;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--saffron);
+        margin-bottom: 0.8rem;
+        display: block;
+      }
+
+      /* ── HERO MISSION SECTION ── */
+      .about-hero {
+        padding: 5rem 0 4rem 0;
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 4rem;
+        align-items: center;
+      }
+      .hero-title {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: clamp(2.5rem, 5vw, 4.2rem);
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        margin-bottom: 1.5rem;
+      }
+      .hero-desc {
+        font-size: 1.05rem;
+        line-height: 1.6;
+        opacity: 0.75;
+      }
+
+      /* ── VALUES MATRIX INTERACTIVE ── */
+      .values-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        margin-bottom: 6rem;
+      }
+      .value-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 2.5rem;
+        transition:
+          border-color 0.3s,
+          transform 0.3s;
+      }
+      .value-card:hover {
+        border-color: var(--saffron);
+        transform: translateY(-2px);
+      }
+
+      /* ── TEAM GRID LAYOUT ── */
+      .team-section {
+        margin-bottom: 7rem;
+      }
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+      }
+      .team-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .team-img {
+        height: 280px;
+        overflow: hidden;
+        position: relative;
+        background: rgba(0, 0, 0, 0.1);
+      }
+      .team-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(100%);
+        transition: filter 0.4s ease;
+      }
+      .team-card:hover .team-img img {
+        filter: grayscale(0%);
+      }
+      .team-meta {
+        padding: 1.2rem;
+      }
+
+      /* RESPONSIVE LAYOUT ADJUSTMENTS */
+      @media (max-width: 1024px) {
+        .about-hero {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+        .values-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .team-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 768px) {
+        nav {
+          padding: 1.2rem 1.5rem;
+        }
+        .hub-wrapper {
+          padding: 1.2rem 1.5rem;
+        }
+        .about-hero {
+          padding: 2.5rem 0;
+        }
+        .values-grid {
+          grid-template-columns: 1fr;
+        }
+        .team-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVIGATION BAR -->
+    <!-- <nav>
+  <a href="index.html" class="logo">Yeti<span>Trails</span></a>
+  <div class="flex items-center gap-10">
+    <ul class="flex gap-10 items-center list-none">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="packages.html">Packages</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="contact.html" class="nav-cta">Book Now</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeToggleBtn">☀️</button>
+  </div>
+</nav> -->
+
+    <!-- NAV -->
+    <nav
+      id="nav"
+      class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-6 md:px-12 py-6"
+    >
+      <div class="max-w-7xl mx-auto flex items-center justify-between w-full">
+        <a
+          href="#"
+          id="nav-logo"
+          class="font-syne font-extrabold text-xl tracking-tight drop-shadow-md transition-colors"
+          >Yeti<span class="text-saffron">Trails</span></a
+        >
+        <ul
+          id="nav-links"
+          class="hidden md:flex items-center gap-10 list-none drop-shadow-sm transition-colors"
+        >
+          <li>
+            <a
+              href="index.html"
+              class="text-[0.82rem] tracking-widest uppercase font-medium opacity-80 hover:opacity-100 transition-opacity"
+              >Home</a
+            >
+          </li>
+          <li>
+            <a
+              href="about.html"
+              class="text-[0.82rem] tracking-widest uppercase font-medium opacity-80 hover:opacity-100 transition-opacity"
+              >About Us</a
+            >
+          </li>
+          <li>
+            <a
+              href="expeditions.html"
+              class="text-[0.82rem] tracking-widest uppercase font-medium opacity-80 hover:opacity-100 transition-opacity"
+              >Expeditions</a
+            >
+          </li>
+          <li>
+            <a
+              href="media.html"
+              class="text-[0.82rem] tracking-widest uppercase font-medium opacity-80 hover:opacity-100 transition-opacity"
+              >Media</a
+            >
+          </li>
+          <li>
+            <a
+              href="contact.html"
+              class="text-[0.82rem] tracking-widest uppercase font-medium opacity-80 hover:opacity-100 transition-opacity"
+              >Get In Touch</a
+            >
+          </li>
+          <li>
+            <a
+              href="faq.html"
+              class="text-[0.82rem] tracking-widest uppercase font-medium opacity-80 hover:opacity-100 transition-opacity"
+              >FAQ</a
+            >
+          </li>
+          <button class="theme-toggle" id="themeToggleBtn">☀️</button>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- MASTER WRAPPER -->
+    <div class="hub-wrapper">
+      <!-- MISSION & STATEMENT HERO -->
+      <section class="about-hero">
+        <div>
+          <span class="sec-eyebrow">Our Mandate</span>
+          <h1 class="hero-title">Engineered to Explore.</h1>
+          <p class="hero-desc">
+            Yeti Trails was forged in Kathmandu with a singular focus: to strip
+            away the over-commercialized clutter of typical tour agencies and
+            replace it with highly technical, meticulously coordinated
+            exploration vectors. We build raw, sustained alpine tracks for
+            serious endurance trekkers and aggressive high-altitude singletrack
+            configurations for mountain bikers.
+          </p>
+        </div>
+        <div
+          class="border border-[var(--border)] bg-[var(--card-bg)] p-8 rounded-lg backdrop-blur-xs"
+        >
+          <h3
+            class="font-['Syne'] font-bold text-lg mb-4 text-[var(--saffron)]"
+          >
+            The Kathmandu Staging Ground
+          </h3>
+          <p class="text-sm opacity-70 leading-relaxed mb-4">
+            We don't outsource operations. Our foundational depot inside the
+            Kathmandu Valley serves as a command infrastructure hub where
+            logistics assets, custom E-MTB fleets, and communication
+            configurations are managed directly by raw trail experts.
+          </p>
+          <div class="text-xs uppercase tracking-wider text-[var(--mist)]">
+            Coordinates: 27.7172° N, 85.3240° E
+          </div>
+        </div>
+      </section>
+
+      <!-- OPERATIONAL VALUES MATRIX -->
+      <section class="mb-16">
+        <span class="sec-eyebrow">Foundational Pillars</span>
+        <h2
+          class="font-['Syne'] font-extrabold text-3xl md:text-5xl tracking-tight mb-8"
+        >
+          How We Conduct Operations.
+        </h2>
+
+        <div class="values-grid">
+          <div class="value-card">
+            <div class="text-3xl mb-4">🎯</div>
+            <h4 class="font-['Syne'] font-bold text-lg mb-2">
+              Absolute Navigation
+            </h4>
+            <p class="text-sm opacity-70 leading-relaxed">
+              Every track line is pre-mapped via spatial coordinate telemetry.
+              Our guides balance classic fieldcraft mapping arrays with digital
+              satellite backup paths.
+            </p>
+          </div>
+          <div class="value-card">
+            <div class="text-3xl mb-4">🌿</div>
+            <h4 class="font-['Syne'] font-bold text-lg mb-2">
+              Zero Footprint Mandate
+            </h4>
+            <p class="text-sm opacity-70 leading-relaxed">
+              We strictly enforce field sustainability directives. No single-use
+              plastics cross our staging bounds. All exploration lines leave the
+              valleys immaculate.
+            </p>
+          </div>
+          <div class="value-card">
+            <div class="text-3xl mb-4">⚙️</div>
+            <h4 class="font-['Syne'] font-bold text-lg mb-2">
+              Parametric Safety
+            </h4>
+            <p class="text-sm opacity-70 leading-relaxed">
+              From comprehensive medical gear arrays to high-volume mechanical
+              components for our enduro builds, your physiological security is
+              fully backed.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEAM & GUIDE SECTION -->
+      <section class="team-section">
+        <span class="sec-eyebrow">The Cadre</span>
+        <h2
+          class="font-['Syne'] font-extrabold text-3xl md:text-5xl tracking-tight mb-4"
+        >
+          Field Controllers & Guides.
+        </h2>
+        <p class="text-sm opacity-60 max-w-xl mb-10">
+          Meet the high-altitude specialists, system mechanics, and navigational
+          directors backing your field vectors.
+        </p>
+
+        <div class="team-grid" id="teamGridContainer">
+          <!-- Team Members will be injected here via the structural array -->
+        </div>
+      </section>
+    </div>
+
+    <!-- PERSISTENT SYSTEM FOOTER -->
+    <footer
+      class="p-8 md:p-12 border-t border-[var(--border)] text-xs text-[var(--mist)] flex flex-col md:flex-row justify-between items-center gap-4 mt-auto"
+    >
+      <span>© 2026 YetiTrails. All rights reserved.</span>
+      <span>Made with ❤️ in Kathmandu</span>
+    </footer>
+
+    <script>
+      // ══════════════════════════════════════════════════════════════
+      //  TEAM DATA STRUCTURE CORE
+      // ══════════════════════════════════════════════════════════════
+      const teamDatabase = [
+        {
+          name: "Tenzing Sherpa",
+          role: "Lead High-Altitude Marshal",
+          intel:
+            "22+ structural summits across 8,000m peaks. Controls route safety, mountain acclimatization timelines, and technical glacier tracking.",
+          img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&q=80",
+        },
+        {
+          name: "Pasang Tamang",
+          role: "Enduro Fleet Logistics Director",
+          intel:
+            "Former national downhill racing competitor. Manages mechanical setup and dynamic suspension diagnostics for rugged Mustang singletracks.",
+          img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&q=80",
+        },
+        {
+          name: "Sumendra Manandhar",
+          role: "Operations Architect",
+          intel:
+            "Full-stack engineer and logistics planner. Architect of Yeti Trails' digital staging routing systems and remote supply coordinate matrices.",
+          img: "https://images.unsplash.com/photo-1628157582853-a796fa650a6a?w=500&q=80",
+        },
+        {
+          name: "Nisha Shrestha",
+          role: "Wilderness Medical Specialist",
+          intel:
+            "Expedition trauma nurse specializing in high-altitude medicine and emergency tracking. Coordinates critical air evacuation links.",
+          img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&q=80",
+        },
+      ];
+
+      // ══════════════════════════════════════════════════════════════
+      //  DOM INJECTION PIPELINE
+      // ══════════════════════════════════════════════════════════════
+      function buildTeamGrid() {
+        const container = document.getElementById("teamGridContainer");
+        container.innerHTML = "";
+
+        teamDatabase.forEach((member) => {
+          const markup = `
+      <div class="team-card">
+        <div class="team-img">
+          <img src="${member.img}" alt="${member.name}">
+        </div>
+        <div class="team-meta flex-grow flex flex-col">
+          <span class="text-xs font-bold uppercase tracking-wider text-[var(--saffron)] mb-1">${member.role}</span>
+          <h3 class="font-['Syne'] font-bold text-xl mb-3">${member.name}</h3>
+          <p class="text-xs opacity-70 leading-relaxed mt-auto">${member.intel}</p>
+        </div>
+      </div>
+    `;
+          container.insertAdjacentHTML("beforeend", markup);
+        });
+
+        // Stagger entrance vectors smoothly via GSAP
+        gsap.fromTo(
+          container.querySelectorAll(".team-card"),
+          { opacity: 0, y: 20 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.5,
+            stagger: 0.08,
+            ease: "power2.out",
+          },
+        );
+      }
+
+      // ══════════════════════════════════════════════════════════════
+      //  THEME CONTROLLER MODULE
+      // ══════════════════════════════════════════════════════════════
+      const themeToggleBtn = document.getElementById("themeToggleBtn");
+      const htmlEl = document.documentElement;
+
+      const currentTheme = localStorage.getItem("theme") || "dark";
+      htmlEl.className = currentTheme;
+      themeToggleBtn.textContent = currentTheme === "dark" ? "☀️" : "🌙";
+
+      themeToggleBtn.addEventListener("click", () => {
+        const targetTheme = htmlEl.classList.contains("dark")
+          ? "light"
+          : "dark";
+        htmlEl.className = targetTheme;
+        localStorage.setItem("theme", targetTheme);
+        themeToggleBtn.textContent = targetTheme === "dark" ? "☀️" : "🌙";
+      });
+
+      // Init Engine Core
+      window.addEventListener("DOMContentLoaded", buildTeamGrid);
+    </script>
+  </body>
+</html>

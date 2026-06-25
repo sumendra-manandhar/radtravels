@@ -1,0 +1,1167 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yeti Trails — Nepal Trekking & MTB</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- GSAP for animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              snow: "#fcfbfa", // Primary clean canvas background
+              earth: "#1a1208", // Dark structural text & accents
+              saffron: "#e8870a", // Brand accent pop
+              ice: "#eaf2f7", // Light cool panels
+              mist: "#64748b", // Subdued metadata text
+              accentRed: "#de3618",
+            },
+            fontFamily: {
+              syne: ["Syne", "sans-serif"],
+              inter: ["Inter", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      @keyframes marquee {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+      .animate-marquee {
+        animation: marquee 20s linear infinite;
+      }
+      /* @media (prefers-reduced-motion: reduce) {
+        .animate-marquee {
+          animation: none;
+        }
+      } */
+      /* .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      .reveal-left {
+        opacity: 0;
+        transform: translateX(-40px);
+      }
+      .reveal-right {
+        opacity: 0;
+        transform: translateX(40px);
+      } */
+    </style>
+  </head>
+  <body class="bg-snow text-earth font-inter font-light overflow-x-hidden">
+    <!-- NAV -->
+    <nav
+      id="nav"
+      class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-6 md:px-12 py-6"
+    >
+      <div class="max-w-7xl mx-auto flex items-center justify-between w-full">
+        <a
+          href="#"
+          id="nav-logo"
+          class="font-syne font-extrabold text-xl tracking-tight text-white drop-shadow-md transition-colors"
+          >Yeti<span class="text-saffron">Trails</span></a
+        >
+        <ul
+          id="nav-links"
+          class="hidden md:flex items-center gap-10 list-none text-white drop-shadow-sm transition-colors"
+        >
+          <li>
+            <a
+              href="index.html"
+              class="text-[0.82rem] tracking-widest uppercase font-medium opacity-80 hover:opacity-100 transition-opacity"
+              >Home</a
+            >
+          </li>
+          <li>
+            <a
+              href="about.html"
+              class="text-[0.82rem] tracking-widest uppercase font-medium opacity-80 hover:opacity-100 transition-opacity"
+              >About Us</a
+            >
+          </li>
+          <li>
+            <a
+              href="expeditions.html"
+              class="text-[0.82rem] tracking-widest uppercase font-medium opacity-80 hover:opacity-100 transition-opacity"
+              >Expeditions</a
+            >
+          </li>
+          <li>
+            <a
+              href="media.html"
+              class="text-[0.82rem] tracking-widest uppercase font-medium opacity-80 hover:opacity-100 transition-opacity"
+              >Media</a
+            >
+          </li>
+          <li>
+            <a
+              href="faq.html"
+              class="text-[0.82rem] tracking-widest uppercase font-medium opacity-80 hover:opacity-100 transition-opacity"
+              >FAQ</a
+            >
+          </li>
+          <li>
+            <a
+              href="contact.html"
+              class="bg-saffron text-white px-6 py-2 rounded-sm font-semibold text-[0.82rem] tracking-widest uppercase hover:bg-earth transition-colors shadow-sm"
+              >Book Now</a
+            >
+          </li>
+          <button class="theme-toggle" id="themeToggleBtn">☀️</button>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section
+      class="hero h-screen min-h-[700px] relative flex items-end px-6 md:px-12 pb-24 overflow-hidden"
+      id="hero"
+    >
+      <!-- Video Element Wrapper -->
+      <div class="absolute inset-0 z-0">
+        <video
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="auto"
+          webkit-playsinline
+          class="w-full h-full object-cover"
+        >
+          <source
+            src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+            type="video/mp4"
+          />
+          Your browser does not support the video tag.
+        </video>
+        <div
+          class="absolute inset-0 bg-gradient-to-t from-earth/90 via-earth/40 to-earth/20"
+        ></div>
+      </div>
+
+      <!-- Max-Width Container for Hero Layout -->
+      <div
+        class="max-w-7xl mx-auto w-full relative z-10 flex justify-between items-end"
+      >
+        <div class="hero-content max-w-2xl text-white">
+          <div
+            class="hero-eyebrow text-[0.75rem] tracking-[0.25em] uppercase text-saffron mb-5 flex items-center gap-3 before:content-[''] before:block before:w-8 before:h-[1px] before:bg-saffron"
+          >
+            Kathmandu, Nepal · Est. 2006
+          </div>
+          <h1
+            class="hero-title font-syne text-5xl md:text-7xl lg:text-8xl font-extrabold leading-[0.92] tracking-tighter mb-7 text-white drop-shadow-md"
+          >
+            Where the<br /><em class="text-saffron not-italic">Earth</em
+            ><br />Touches Sky
+          </h1>
+          <p
+            class="hero-subtitle text-base md:text-lg leading-relaxed text-white/80 max-w-lg mb-12 drop-shadow-sm"
+          >
+            Expert-guided trekking and mountain biking across the world's
+            greatest Himalayan terrain. From Everest Base Camp to high-altitude
+            MTB descents in Mustang.
+          </p>
+          <div class="hero-actions flex flex-wrap gap-4 items-center">
+            <a
+              href="#activities"
+              class="bg-saffron text-white px-9 py-4 font-syne font-bold text-[0.85rem] tracking-wider uppercase rounded-sm hover:translate-y-[-2px] hover:bg-white hover:text-earth transition-all inline-block shadow-lg"
+              >Explore Packages</a
+            >
+            <a
+              href="#about"
+              class="text-white border border-white/40 backdrop-blur-sm px-9 py-4 text-[0.85rem] tracking-wider uppercase rounded-sm hover:bg-white hover:text-earth transition-colors inline-block"
+              >Our Story</a
+            >
+          </div>
+        </div>
+
+        <div
+          class="hero-stats hidden lg:flex flex-col gap-8 text-right text-white drop-shadow-md pb-4"
+        >
+          <div class="stat-item">
+            <div class="font-syne text-4xl font-extrabold line-none">200+</div>
+            <div class="text-[0.7rem] tracking-widest uppercase text-white/60">
+              Routes
+            </div>
+          </div>
+          <div class="stat-item">
+            <div class="font-syne text-4xl font-extrabold line-none">18</div>
+            <div class="text-[0.7rem] tracking-widest uppercase text-white/60">
+              Years
+            </div>
+          </div>
+          <div class="stat-item">
+            <div class="font-syne text-4xl font-extrabold line-none">
+              4,800+
+            </div>
+            <div class="text-[0.7rem] tracking-widest uppercase text-white/60">
+              Adventurers
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[0.68rem] tracking-[0.2em] uppercase text-white/50 z-10"
+      >
+        <div
+          class="w-[1px] h-12 bg-white/20 relative overflow-hidden after:content-[''] after:absolute after:inset-x-0 after:top-[-100%] after:bottom-full after:bg-saffron after:animate-[scrollline_2s_ease-in-out_infinite]"
+        ></div>
+        Scroll
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="bg-saffron overflow-hidden py-3.5 shadow-sm">
+      <div class="flex gap-16 whitespace-nowrap animate-marquee">
+        <span
+          class="font-syne font-bold text-[0.8rem] tracking-widest uppercase text-white flex items-center gap-16"
+        >
+          Everest Base Camp
+          <span class="w-1 h-1 bg-white rounded-full inline-block"></span>
+          Annapurna Circuit
+          <span class="w-1 h-1 bg-white rounded-full inline-block"></span> Upper
+          Mustang MTB
+          <span class="w-1 h-1 bg-white rounded-full inline-block"></span>
+          Langtang Valley
+          <span class="w-1 h-1 bg-white rounded-full inline-block"></span>
+          Manaslu Circuit
+          <span class="w-1 h-1 bg-white rounded-full inline-block"></span>
+          Pokhara MTB
+          <span class="w-1 h-1 bg-white rounded-full inline-block"></span>
+          Kanchenjunga
+          <span class="w-1 h-1 bg-white rounded-full inline-block"></span>
+          Everest Base Camp
+          <span class="w-1 h-1 bg-white rounded-full inline-block"></span>
+          Annapurna Circuit
+          <span class="w-1 h-1 bg-white rounded-full inline-block"></span> Upper
+          Mustang MTB
+          <span class="w-1 h-1 bg-white rounded-full inline-block"></span>
+          Langtang Valley
+          <span class="w-1 h-1 bg-white rounded-full inline-block"></span>
+          Manaslu Circuit
+          <span class="w-1 h-1 bg-white rounded-full inline-block"></span>
+          Pokhara MTB
+          <span class="w-1 h-1 bg-white rounded-full inline-block"></span>
+          Kanchenjunga
+        </span>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="about px-6 md:px-12 py-28" id="about">
+      <div
+        class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center"
+      >
+        <div>
+          <div
+            class="text-[0.72rem] tracking-widest uppercase text-saffron mb-4 reveal"
+          >
+            About Yeti Trails
+          </div>
+          <h2
+            class="font-syne text-4xl md:text-5xl lg:text-6xl font-extrabold leading-[1.05] tracking-tight"
+          >
+            Born in the<br />mountains,<br />raised on trails.
+          </h2>
+          <p class="text-base leading-relaxed text-earth/70 mt-6 reveal">
+            We're a
+            <strong class="text-earth font-semibold"
+              >Kathmandu-based adventure company</strong
+            >
+            founded by a team of Sherpa guides and mountain bikers who grew up
+            riding these trails. Since 2006, we've taken over
+            <strong class="text-earth font-semibold">4,800 adventurers</strong>
+            from 60+ countries through Nepal's most spectacular landscapes.
+            <br /><br />
+            Whether you're standing at the foot of Everest or bombing a descent
+            from Thorong La Pass at 5,416m, every experience is crafted to be
+            safe, authentic, and unforgettable.
+          </p>
+          <div class="mt-8 reveal">
+            <a
+              href="#contact"
+              class="bg-earth text-white px-9 py-4 font-syne font-bold text-[0.85rem] tracking-wider uppercase rounded-sm hover:translate-y-[-2px] hover:bg-saffron transition-all inline-block"
+              >Meet Our Guides</a
+            >
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 reveal-right">
+          <div class="rounded-sm overflow-hidden aspect-[3/4] mt-10 shadow-md">
+            <img
+              src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=600&q=80"
+              alt="Nepal trekking trail"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div class="rounded-sm overflow-hidden aspect-[3/4] shadow-md">
+            <img
+              src="https://images.unsplash.com/photo-1585409677983-0f6c41ca9c3b?w=600&q=80"
+              alt="Mountain biking Nepal"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVITIES / PACKAGES -->
+    <section
+      class="bg-ice px-6 md:px-12 py-28 border-y border-earth/5"
+      id="activities"
+    >
+      <div class="max-w-7xl mx-auto">
+        <div
+          class="text-[0.72rem] tracking-widest uppercase text-saffron mb-4 reveal"
+        >
+          Choose Your Adventure
+        </div>
+        <h2
+          class="font-syne text-4xl md:text-5xl lg:text-6xl font-extrabold leading-[1.05] tracking-tight text-earth reveal"
+        >
+          Trekking &amp; MTB<br />Packages
+        </h2>
+
+        <!-- Tab Toggles -->
+        <div
+          class="flex border border-earth/10 bg-white rounded-sm overflow-hidden w-fit my-12 reveal shadow-sm"
+        >
+          <button
+            class="toggle-btn px-10 py-3 cursor-pointer font-syne font-bold text-[0.85rem] tracking-wider uppercase bg-saffron text-white transition-all"
+            data-tab="trekking"
+          >
+            🥾 Trekking
+          </button>
+          <button
+            class="toggle-btn px-10 py-3 cursor-pointer font-syne font-bold text-[0.85rem] tracking-wider uppercase text-earth/50 hover:text-earth transition-all"
+            data-tab="mtb"
+          >
+            🚵 MTB
+          </button>
+        </div>
+
+        <!-- Pack Container Grid -->
+        <div
+          id="package-container"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
+          <!-- Reusable package templates injected dynamically by script -->
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY US -->
+    <section class="px-6 md:px-12 py-28">
+      <div class="max-w-7xl mx-auto">
+        <div
+          class="text-[0.72rem] tracking-widest uppercase text-saffron mb-4 reveal"
+        >
+          Why Yeti Trails
+        </div>
+        <h2
+          class="font-syne text-4xl md:text-5xl lg:text-6xl font-extrabold leading-[1.05] tracking-tight reveal"
+        >
+          Adventure done right.
+        </h2>
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mt-16"
+          id="why-grid"
+        >
+          <div
+            class="why-card p-8 border-l-2 border-earth/10 hover:border-saffron transition-colors bg-white shadow-sm rounded-sm reveal"
+          >
+            <div class="text-3xl mb-4">🧭</div>
+            <h3 class="font-syne font-bold text-lg mb-3">
+              Local Sherpa Guides
+            </h3>
+            <p class="text-[0.85rem] leading-relaxed text-earth/60">
+              Every guide is government-licensed, native to Nepal, and has
+              personally scouted each trail. That depth of knowledge doesn't
+              come from a guidebook.
+            </p>
+          </div>
+          <div
+            class="why-card p-8 border-l-2 border-earth/10 hover:border-saffron transition-colors bg-white shadow-sm rounded-sm reveal"
+          >
+            <div class="text-3xl mb-4">🚵</div>
+            <h3 class="font-syne font-bold text-lg mb-3">Premium Gear Fleet</h3>
+            <p class="text-[0.85rem] leading-relaxed text-earth/60">
+              Scott Genius, Trek Marlin, and Bosch e-MTBs from our in-house
+              fleet, fully serviced in our Kathmandu pro workshop for
+              high-altitude terrain.
+            </p>
+          </div>
+          <div
+            class="why-card p-8 border-l-2 border-earth/10 hover:border-saffron transition-colors bg-white shadow-sm rounded-sm reveal"
+          >
+            <div class="text-3xl mb-4">🏕️</div>
+            <h3 class="font-syne font-bold text-lg mb-3">
+              Authentic Tea Houses
+            </h3>
+            <p class="text-[0.85rem] leading-relaxed text-earth/60">
+              We book you into family-run teahouses and lodges — not
+              cookie-cutter hotels. Your experience supports Sherpa and Gurung
+              communities directly.
+            </p>
+          </div>
+          <div
+            class="why-card p-8 border-l-2 border-earth/10 hover:border-saffron transition-colors bg-white shadow-sm rounded-sm reveal"
+          >
+            <div class="text-3xl mb-4">🛡️</div>
+            <h3 class="font-syne font-bold text-lg mb-3">Safety First</h3>
+            <p class="text-[0.85rem] leading-relaxed text-earth/60">
+              We follow international safety protocols, carry emergency oxygen
+              and first aid, and brief every rider before they roll out.
+              Altitude management is non-negotiable.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEASONS -->
+    <section
+      class="seasons bg-ice/40 border-t border-earth/5 px-6 md:px-12 py-28"
+      id="seasons"
+    >
+      <div class="max-w-7xl mx-auto">
+        <div
+          class="text-[0.72rem] tracking-widest uppercase text-saffron mb-4 reveal"
+        >
+          When to Go
+        </div>
+        <h2
+          class="font-syne text-4xl md:text-5xl lg:text-6xl font-extrabold leading-[1.05] tracking-tight reveal"
+        >
+          The right season<br />makes the difference.
+        </h2>
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 bg-white border border-earth/5 divide-y sm:divide-y-0 lg:divide-x divide-earth/5 mt-12 rounded-sm shadow-sm"
+          id="season-grid"
+        >
+          <div class="season-col p-10 reveal">
+            <div class="font-syne font-extrabold text-xl mb-2">Spring</div>
+            <div
+              class="text-[0.75rem] text-saffron tracking-wider uppercase mb-5"
+            >
+              March · April · May
+            </div>
+            <div class="flex gap-1 mb-5">
+              <div class="h-1.5 flex-1 rounded-sm bg-saffron"></div>
+              <div class="h-1.5 flex-1 rounded-sm bg-saffron"></div>
+              <div class="h-1.5 flex-1 rounded-sm bg-saffron"></div>
+              <div class="h-1.5 flex-1 rounded-sm bg-saffron/30"></div>
+              <div class="h-1.5 flex-1 rounded-sm bg-earth/5"></div>
+            </div>
+            <p class="text-[0.82rem] leading-relaxed text-earth/65">
+              The rhododendron bloom. Comfortable temperatures, excellent
+              visibility, and vibrant mountain colours. The most beautiful
+              season for both trekking and MTB. Busy but worth it.
+            </p>
+          </div>
+          <div class="season-col p-10 reveal">
+            <div class="font-syne font-extrabold text-xl mb-2">Autumn</div>
+            <div
+              class="text-[0.75rem] text-saffron tracking-wider uppercase mb-5"
+            >
+              Sept · Oct · Nov
+            </div>
+            <div class="flex gap-1 mb-5">
+              <div class="h-1.5 flex-1 rounded-sm bg-saffron"></div>
+              <div class="h-1.5 flex-1 rounded-sm bg-saffron"></div>
+              <div class="h-1.5 flex-1 rounded-sm bg-saffron"></div>
+              <div class="h-1.5 flex-1 rounded-sm bg-saffron"></div>
+              <div class="h-1.5 flex-1 rounded-sm bg-saffron"></div>
+            </div>
+            <p class="text-[0.82rem] leading-relaxed text-earth/65">
+              Crystal-clear skies and the best mountain views of the year.
+              October is peak season — book 3–4 months ahead. The festive energy
+              of Dashain makes it even more special.
+            </p>
+          </div>
+          <div class="season-col p-10 reveal">
+            <div class="font-syne font-extrabold text-xl mb-2">Winter</div>
+            <div
+              class="text-[0.75rem] text-saffron tracking-wider uppercase mb-5"
+            >
+              Dec · Jan · Feb
+            </div>
+            <div class="flex gap-1 mb-5">
+              <div class="h-1.5 flex-1 rounded-sm bg-saffron/30"></div>
+              <div class="h-1.5 flex-1 rounded-sm bg-saffron/30"></div>
+              <div class="h-1.5 flex-1 rounded-sm bg-saffron"></div>
+              <div class="h-1.5 flex-1 rounded-sm bg-saffron"></div>
+              <div class="h-1.5 flex-1 rounded-sm bg-saffron/30"></div>
+            </div>
+            <p class="text-[0.82rem] leading-relaxed text-earth/65">
+              Quiet trails, lower prices, and stunning crisp views.
+              Lower-altitude routes (Poon Hill, Langtang, Kathmandu Valley MTB)
+              are excellent. High passes may have snow.
+            </p>
+          </div>
+          <div class="season-col p-10 reveal">
+            <div class="font-syne font-extrabold text-xl mb-2">Monsoon</div>
+            <div
+              class="text-[0.75rem] text-saffron tracking-wider uppercase mb-5"
+            >
+              June · July · Aug
+            </div>
+            <div class="flex gap-1 mb-5">
+              <div class="h-1.5 flex-1 rounded-sm bg-earth/5"></div>
+              <div class="h-1.5 flex-1 rounded-sm bg-saffron/30"></div>
+              <div class="h-1.5 flex-1 rounded-sm bg-saffron/30"></div>
+              <div class="h-1.5 flex-1 rounded-sm bg-earth/5"></div>
+              <div class="h-1.5 flex-1 rounded-sm bg-earth/5"></div>
+            </div>
+            <p class="text-[0.82rem] leading-relaxed text-earth/65">
+              Not recommended for most routes. However, Upper Mustang — in
+              Nepal's rain shadow — is superb in monsoon and avoids the autumn
+              crowds. Dramatic desert landscapes at their finest.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="px-6 md:px-12 py-28 border-t border-earth/5">
+      <div class="max-w-7xl mx-auto">
+        <div
+          class="text-[0.72rem] tracking-widest uppercase text-saffron mb-4 reveal"
+        >
+          Reviews
+        </div>
+        <h2
+          class="font-syne text-4xl md:text-5xl lg:text-6xl font-extrabold leading-[1.05] tracking-tight reveal"
+        >
+          What adventurers say.
+        </h2>
+
+        <div
+          id="testimonials-container"
+          class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-16"
+        >
+          <!-- Testimonials injected dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section
+      class="bg-earth text-center text-white px-6 md:px-12 py-32 relative overflow-hidden"
+      id="contact"
+    >
+      <div
+        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 font-syne font-extrabold text-7xl md:text-[18rem] text-white/[0.02] whitespace-nowrap pointer-events-none tracking-tighter"
+      >
+        HIMALAYA
+      </div>
+      <div class="max-w-7xl mx-auto relative z-10">
+        <div
+          class="text-[0.72rem] tracking-widest uppercase text-saffron mb-4 justify-center flex reveal"
+        >
+          Plan Your Trip
+        </div>
+        <h2
+          class="font-syne text-4xl md:text-5xl lg:text-6xl font-extrabold leading-[1.05] tracking-tight mb-6 reveal"
+        >
+          Ready to stand<br />at the top?
+        </h2>
+        <p class="text-white/60 max-w-lg mx-auto mb-10 reveal">
+          Tell us your dates, preferred activity, and fitness level. We'll build
+          a custom itinerary for you within 24 hours — no obligation.
+        </p>
+        <div class="flex flex-wrap gap-4 justify-center items-center reveal">
+          <a
+            href="mailto:hello@yetitrails.np"
+            class="bg-saffron text-white px-9 py-4 font-syne font-bold text-[0.85rem] tracking-wider uppercase rounded-sm hover:translate-y-[-2px] hover:bg-white hover:text-earth transition-all inline-block shadow-md"
+            >Email Us</a
+          >
+          <a
+            href="https://wa.me/9779841000000"
+            class="text-white border border-white/30 px-9 py-4 text-[0.85rem] tracking-wider uppercase rounded-sm hover:bg-white hover:text-earth transition-colors inline-block"
+            >WhatsApp</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="px-6 md:px-12 pt-16 pb-8 border-t border-earth/5 bg-white">
+      <div class="max-w-7xl mx-auto">
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-12 mb-12"
+        >
+          <div class="lg:col-span-2">
+            <a
+              href="#"
+              class="font-syne font-extrabold text-2xl tracking-tight text-earth"
+              >Yeti<span class="text-saffron">Trails</span></a
+            >
+            <p
+              class="text-[0.85rem] leading-relaxed text-earth/60 mt-4 max-w-xs"
+            >
+              Expert-guided trekking and mountain biking in Nepal since 2006.
+              Kathmandu-based. Himalaya-obsessed.
+            </p>
+          </div>
+          <div>
+            <h4
+              class="font-syne font-bold text-[0.78rem] tracking-widest uppercase text-earth/40 mb-5"
+            >
+              Trekking
+            </h4>
+            <ul class="space-y-2.5">
+              <li>
+                <a
+                  href="#"
+                  class="text-[0.88rem] text-earth/70 hover:text-saffron transition-colors"
+                  >Everest Base Camp</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-[0.88rem] text-earth/70 hover:text-saffron transition-colors"
+                  >Annapurna Circuit</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-[0.88rem] text-earth/70 hover:text-saffron transition-colors"
+                  >Manaslu Circuit</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-[0.88rem] text-earth/70 hover:text-saffron transition-colors"
+                  >Langtang Valley</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-[0.88rem] text-earth/70 hover:text-saffron transition-colors"
+                  >Poon Hill</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4
+              class="font-syne font-bold text-[0.78rem] tracking-widest uppercase text-earth/40 mb-5"
+            >
+              MTB
+            </h4>
+            <ul class="space-y-2.5">
+              <li>
+                <a
+                  href="#"
+                  class="text-[0.88rem] text-earth/70 hover:text-saffron transition-colors"
+                  >Upper Mustang</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-[0.88rem] text-earth/70 hover:text-saffron transition-colors"
+                  >Annapurna Circuit</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-[0.88rem] text-earth/70 hover:text-saffron transition-colors"
+                  >Kathmandu Valley</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-[0.88rem] text-earth/70 hover:text-saffron transition-colors"
+                  >Sarangkot Ride</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-[0.88rem] text-earth/70 hover:text-saffron transition-colors"
+                  >E-MTB Poon Hill</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4
+              class="font-syne font-bold text-[0.78rem] tracking-widest uppercase text-earth/40 mb-5"
+            >
+              Info
+            </h4>
+            <ul class="space-y-2.5">
+              <li>
+                <a
+                  href="#"
+                  class="text-[0.88rem] text-earth/70 hover:text-saffron transition-colors"
+                  >Best Time to Visit</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-[0.88rem] text-earth/70 hover:text-saffron transition-colors"
+                  >Permits &amp; Visas</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-[0.88rem] text-earth/70 hover:text-saffron transition-colors"
+                  >Gear &amp; Packing</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-[0.88rem] text-earth/70 hover:text-saffron transition-colors"
+                  >Altitude Sickness</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-[0.88rem] text-earth/70 hover:text-saffron transition-colors"
+                  >Contact Us</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div
+          class="pt-8 border-t border-earth/5 flex flex-col sm:flex-row justify-between items-center gap-4 text-[0.78rem] text-earth/40"
+        >
+          <span>© 2026 YetiTrails. All rights reserved.</span>
+          <span>Made with ❤️ in Kathmandu</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- INTERACTION LOGIC AND REUSABLE RENDER SYSTEM -->
+    <script>
+      const packagesData = {
+        trekking: [
+          {
+            name: "Everest Base Camp",
+            imgUrl:
+              "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=700&q=80",
+            difficulty: "Challenging",
+            badgeStyle: "bg-accentRed text-white",
+            duration: "14 days",
+            altitude: "5,545m",
+            groupSize: "Max 12",
+            description:
+              "Walk in the footsteps of Hillary and Tenzing. Fly into Lukla, trek through Namche Bazaar and Tengboche, and stand at the base of the world's highest peak. Kala Patthar delivers the finest summit views.",
+            price: "$1,599",
+            link: "package-ebc.html",
+          },
+          {
+            name: "Annapurna Circuit",
+            imgUrl:
+              "https://images.unsplash.com/photo-1605540436563-5bca919ae766?w=700&q=80",
+            difficulty: "Moderate",
+            badgeStyle: "bg-earth text-white",
+            duration: "16 days",
+            altitude: "5,416m",
+            groupSize: "Max 14",
+            description:
+              "Nepal's most iconic loop. Cross Thorong La Pass at 5,416m, soak in Tatopani's hot springs, and walk through apple orchards of Marpha. Three peaks above 8,000m tower over the route.",
+            price: "$1,200",
+            link: "#contact",
+          },
+          {
+            name: "Langtang Valley",
+            imgUrl:
+              "https://images.unsplash.com/photo-1565073624497-7144969f5c9b?w=700&q=80",
+            difficulty: "Easy–Moderate",
+            badgeStyle: "bg-saffron text-white",
+            duration: "10 days",
+            altitude: "4,773m",
+            groupSize: "Max 16",
+            description:
+              "The closest Himalayan trek from Kathmandu. Dense forest, Tibetan Buddhist culture, stunning glaciers and a quiet trail that rewards those who skip the crowds. Perfect first Himalayan trek.",
+            price: "$850",
+            link: "#contact",
+          },
+          {
+            name: "Manaslu Circuit",
+            imgUrl:
+              "https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=700&q=80",
+            difficulty: "Challenging",
+            badgeStyle: "bg-accentRed text-white",
+            duration: "14 days",
+            altitude: "5,160m",
+            groupSize: "Max 10",
+            description:
+              "Remote, raw, and spectacular. Circle the 8th-highest peak on Earth through ancient Buddhist villages, rhododendron forests, and the dramatic Larkya La Pass. Restricted area — special permits required.",
+            price: "$1,599",
+            link: "#contact",
+          },
+          {
+            name: "Annapurna Base Camp",
+            imgUrl:
+              "https://images.unsplash.com/photo-1598948485421-1c5b9d93fd13?w=700&q=80",
+            difficulty: "Moderate",
+            badgeStyle: "bg-earth text-white",
+            duration: "13 days",
+            altitude: "4,130m",
+            groupSize: "Max 14",
+            description:
+              "Step into the sanctuary — a natural amphitheatre of snowy giants. Sunrise painting Annapurna South gold is one of Nepal's most moving moments. Via Chhomrong and the Modi Khola valley.",
+            price: "$900",
+            link: "#contact",
+          },
+          {
+            name: "Poon Hill Express",
+            imgUrl:
+              "https://images.unsplash.com/photo-1553073520-80b5ad5ec870?w=700&q=80",
+            difficulty: "Easy",
+            badgeStyle: "bg-saffron text-white",
+            duration: "5 days",
+            altitude: "3,210m",
+            groupSize: "Max 18",
+            description:
+              "Nepal's most popular short trek. Panoramic sunrise views of Annapurna, Dhaulagiri and Machhapuchhre. Budget-friendly, accessible to all ages and fitness levels. Ideal first Himalayan adventure.",
+            price: "$420",
+            link: "#contact",
+          },
+        ],
+        mtb: [
+          {
+            name: "Upper Mustang Descent",
+            imgUrl:
+              "https://images.unsplash.com/photo-1571732154690-f6d1c3e5178a?w=700&q=80",
+            difficulty: "Expert",
+            badgeStyle: "bg-accentRed text-white",
+            duration: "12 days",
+            altitude: "3,760m",
+            groupSize: "Max 8",
+            description:
+              "The crown jewel. Jeep to Muktinath, ride the dramatic Kaligandaki gorge through a Tibetan high-altitude desert to Pokhara. Ancient monasteries, canyons, and 16 passes above 3,500m.",
+            price: "$2,400",
+            link: "#contact",
+          },
+          {
+            name: "Annapurna MTB Circuit",
+            imgUrl:
+              "https://images.unsplash.com/photo-1558980664-10e7170b5df9?w=700&q=80",
+            difficulty: "Advanced",
+            badgeStyle: "bg-accentRed text-white",
+            duration: "18 days",
+            altitude: "5,416m",
+            groupSize: "Max 8",
+            description:
+              "221km from Kathmandu test trails through Manang Valley to Thorong La Pass. Singletrack near Tatopani hot springs, steep climbs to Muktinath, and thrilling valley descents. Full-suspension required.",
+            price: "$2,200",
+            link: "#contact",
+          },
+          {
+            name: "Kathmandu Valley Loop",
+            imgUrl:
+              "https://images.unsplash.com/photo-1594819047050-99defca82545?w=700&q=80",
+            difficulty: "Intermediate",
+            badgeStyle: "bg-earth text-white",
+            duration: "3 days",
+            altitude: "2,100m",
+            groupSize: "Max 10",
+            description:
+              "Start in Thamel, climb into Shivapuri National Park's dense forest, descend through rural villages and temple-dotted landscapes. The perfect Nepal MTB introduction — big history, big views, big fun.",
+            price: "$380",
+            link: "#contact",
+          },
+          {
+            name: "Nagarkot–Namobuddha",
+            imgUrl:
+              "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700&q=80",
+            difficulty: "Intermediate",
+            badgeStyle: "bg-earth text-white",
+            duration: "2 days",
+            altitude: "2,175m",
+            groupSize: "Max 12",
+            description:
+              "Nepal's most scenic day ride. The 23km Sundarijal–Nagarkot trail weaves through Chisapani, traditional villages, ancient temples, and remote Himalayan landscapes. Moderate and accessible.",
+            price: "$220",
+            link: "#contact",
+          },
+          {
+            name: "Sarangkot Sunrise Ride",
+            imgUrl:
+              "https://images.unsplash.com/photo-1614624532983-4ce03382d63d?w=700&q=80",
+            difficulty: "Beginner",
+            badgeStyle: "bg-saffron text-white",
+            duration: "1 day",
+            altitude: "1,592m",
+            groupSize: "Max 14",
+            description:
+              "Ride to Sarangkot for the iconic Annapurna sunrise then bomb down flowing singletrack to Phewa Lake. Beginner-friendly, jaw-dropping, and finished in time for lakeside lunch.",
+            price: "$95",
+            link: "#contact",
+          },
+          {
+            name: "Poon Hill E-MTB",
+            imgUrl:
+              "https://images.unsplash.com/photo-1520637736862-4d197d17c93a?w=700&q=80",
+            difficulty: "E-MTB",
+            badgeStyle: "bg-earth text-white",
+            duration: "5 days",
+            altitude: "3,210m",
+            groupSize: "Max 10",
+            description:
+              "Same legendary trails, more vertical, less suffering. Our Bosch-powered e-MTBs carry you up to Poon Hill (3,210m) with its panoramic Annapurna sunrise, then let you ride every descent fully charged.",
+            price: "$680",
+            link: "#contact",
+          },
+        ],
+      };
+
+      function createCardMarkup(pkg) {
+        return `
+          <div class="pkg-card bg-white border border-earth/10 rounded-md overflow-hidden transition-all duration-300 cursor-pointer hover:translate-y-[-6px] hover:border-saffron group shadow-sm">
+            <div class="h-[220px] overflow-hidden relative">
+              <img src="${pkg.imgUrl}" alt="${pkg.name}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              <span class="absolute top-4 left-4 font-syne font-bold text-[0.65rem] tracking-widest uppercase px-3 py-1 rounded-sm ${pkg.badgeStyle}">
+                ${pkg.difficulty}
+              </span>
+            </div>
+            <div class="p-6">
+              <div class="flex gap-4 mb-3 text-[0.72rem] tracking-wider uppercase text-mist font-medium">
+                <span>📅 ${pkg.duration}</span>
+                <span>🏔️ ${pkg.altitude}</span>
+                <span>👥 ${pkg.groupSize}</span>
+              </div>
+              <h3 class="font-syne font-bold text-xl mb-2 text-earth">${pkg.name}</h3>
+              <p class="text-[0.85rem] leading-relaxed text-earth/60 mb-5">${pkg.description}</p>
+              <div class="flex items-center justify-between pt-5 border-t border-earth/5">
+                <div>
+                  <span class="text-[0.7rem] text-mist block font-medium">From</span>
+                  <span class="font-syne font-extrabold text-2xl text-saffron">${pkg.price}</span>
+                </div>
+                <a href="${pkg.link}" class="text-[0.75rem] font-bold tracking-wider uppercase text-earth flex items-center gap-1.5 transition-all duration-200 hover:gap-3 hover:text-saffron">
+                  ${pkg.link.endsWith(".html") ? "View Trek" : "Book"} &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const packageContainer = document.getElementById("package-container");
+
+      function renderActiveTab(categoryName, animate = false) {
+        const packages = packagesData[categoryName] || [];
+        packageContainer.innerHTML = packages
+          .map((pkg) => createCardMarkup(pkg))
+          .join("");
+
+        if (animate) {
+          gsap.from(packageContainer.querySelectorAll(".pkg-card"), {
+            opacity: 0,
+            y: 40,
+            duration: 0.5,
+            stagger: 0.08,
+            ease: "power2.out",
+          });
+        }
+      }
+
+      renderActiveTab("trekking");
+
+      document.querySelectorAll(".toggle-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const selectedTab = btn.dataset.tab;
+          document.querySelectorAll(".toggle-btn").forEach((b) => {
+            b.className =
+              "toggle-btn px-10 py-3 cursor-pointer font-syne font-bold text-[0.85rem] tracking-wider uppercase text-earth/50 hover:text-earth transition-all";
+          });
+          btn.className =
+            "toggle-btn px-10 py-3 cursor-pointer font-syne font-bold text-[0.85rem] tracking-wider uppercase bg-saffron text-white transition-all";
+          renderActiveTab(selectedTab, true);
+        });
+      });
+
+      const testimonialsData = [
+        {
+          stars: "★★★★★",
+          quote:
+            "Five days biking from Muktinath to Pokhara. The Mustang region is made for mountain biking — incredible communication from the office and Laxman was a fantastic guide. Rememberable forever.",
+          initials: "TH",
+          name: "Thomas H.",
+          meta: "Germany · Upper Mustang MTB",
+        },
+        {
+          stars: "★★★★★",
+          quote:
+            "EBC was everything I dreamed. Our guide Pemba knew every stone on the trail. The teahouse at Tengboche with views of Ama Dablam is something I'll never forget. Worth every dollar.",
+          initials: "SA",
+          name: "Sophia A.",
+          meta: "Canada · Everest Base Camp",
+        },
+        {
+          stars: "★★★★★",
+          quote:
+            "I'm 54 and used the e-MTB for Poon Hill. Same legendary trails, same incredible views — just a bit less suffering on the uphill! Guides were patient and the bikes were impeccably maintained.",
+          initials: "MR",
+          name: "Mark R.",
+          meta: "Australia · Poon Hill E-MTB",
+        },
+      ];
+
+      function createTestimonialMarkup(item) {
+        return `
+          <div class="p-8 bg-white border border-earth/10 rounded-md shadow-sm reveal">
+            <div class="text-saffron text-[0.9rem] mb-4">${item.stars}</div>
+            <p class="text-[0.9rem] leading-relaxed text-earth/70 mb-6">"${item.quote}"</p>
+            <div class="flex items-center gap-3">
+              <div class="w-[38px] h-[38px] rounded-full bg-earth flex items-center justify-center font-syne font-extrabold text-[0.85rem] text-saffron shrink-0">
+                ${item.initials}
+              </div>
+              <div>
+                <div class="font-semibold text-[0.85rem] text-earth">${item.name}</div>
+                <div class="text-[0.75rem] text-mist font-medium">${item.meta}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const testimonialContainer = document.getElementById(
+        "testimonials-container",
+      );
+      testimonialContainer.innerHTML = testimonialsData
+        .map((item) => createTestimonialMarkup(item))
+        .join("");
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      const navEl = document.getElementById("nav");
+      const navLogo = document.getElementById("nav-logo");
+      const navLinks = document.getElementById("nav-links");
+
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 80) {
+          navEl.classList.add(
+            "bg-white/95",
+            "backdrop-blur-md",
+            "py-4",
+            "shadow-sm",
+          );
+          navEl.classList.remove("py-6");
+          navLogo.classList.replace("text-white", "text-earth");
+          navLinks.classList.replace("text-white", "text-earth");
+        } else {
+          navEl.classList.remove(
+            "bg-white/95",
+            "backdrop-blur-md",
+            "py-4",
+            "shadow-sm",
+          );
+          navEl.classList.add("py-6");
+          navLogo.classList.replace("text-earth", "text-white");
+          navLinks.classList.replace("text-earth", "text-white");
+        }
+      });
+
+      const heroTl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      heroTl
+        .from(".hero-eyebrow", { opacity: 0, y: 20, duration: 0.8, delay: 0.3 })
+        .from(".hero-title", { opacity: 0, y: 60, duration: 1 }, "-=0.4")
+        .from(".hero-subtitle", { opacity: 0, y: 30, duration: 0.8 }, "-=0.6")
+        .from(".hero-actions", { opacity: 0, y: 20, duration: 0.7 }, "-=0.5")
+        .from(
+          ".hero-stats .stat-item",
+          { opacity: 0, x: 30, duration: 0.6, stagger: 0.15 },
+          "-=0.5",
+        );
+
+      gsap.utils.toArray(".reveal").forEach((el) => {
+        gsap.to(el, {
+          opacity: 1,
+          y: 0,
+          duration: 0.9,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 88%",
+            toggleActions: "play none none none",
+          },
+        });
+      });
+
+      gsap.utils.toArray(".reveal-right").forEach((el) => {
+        gsap.to(el, {
+          opacity: 1,
+          x: 0,
+          duration: 1,
+          ease: "power3.out",
+          scrollTrigger: { trigger: el, start: "top 88%" },
+        });
+      });
+
+      gsap.from(packageContainer, {
+        scrollTrigger: {
+          trigger: "#activities",
+          start: "top 70%",
+          onEnter: () => {
+            gsap.from(packageContainer.querySelectorAll(".pkg-card"), {
+              opacity: 0,
+              y: 50,
+              duration: 0.7,
+              stagger: 0.1,
+              ease: "power3.out",
+            });
+          },
+        },
+      });
+
+      gsap.from(".why-card", {
+        opacity: 0,
+        y: 40,
+        duration: 0.7,
+        stagger: 0.12,
+        ease: "power3.out",
+        scrollTrigger: { trigger: "#why-grid", start: "top 85%" },
+      });
+
+      gsap.from(".season-col", {
+        opacity: 0,
+        y: 30,
+        duration: 0.7,
+        stagger: 0.12,
+        ease: "power3.out",
+        scrollTrigger: { trigger: "#season-grid", start: "top 85%" },
+      });
+    </script>
+  </body>
+</html>

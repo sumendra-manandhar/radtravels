@@ -1,0 +1,2391 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Everest Base Camp Trek — Yeti Trails Nepal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Tailwind v4 Play CDN Script -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style type="text/tailwindcss">
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* ══ CORE VARIABLES & PALETTES ══ */
+      :root {
+        --saffron: #e8870a;
+        --pine: #1e3a2f;
+        --ice: #c8dde8;
+        --red: #c0392b;
+        --transition-speed: 0.4s;
+      }
+
+      /* Alpine Dark Mode Archetype */
+      html.dark {
+        --snow: #f5f2ec;
+        --earth: #1a1208;
+        --mist: #8a9ba8;
+        --card-bg: rgba(245, 242, 236, 0.04);
+        --border: rgba(245, 242, 236, 0.08);
+        --nav-blend: rgba(26, 18, 8, 0.94);
+        --sidebar-card-bg: rgba(245, 242, 236, 0.05);
+      }
+
+      /* Mountain Light Mode Archetype */
+      html.light {
+        --snow: #1a1208;
+        --earth: #faf9f5;
+        --mist: #5a6b78;
+        --card-bg: rgba(26, 18, 8, 0.04);
+        --border: rgba(26, 18, 8, 0.08);
+        --nav-blend: rgba(250, 249, 245, 0.94);
+        --sidebar-card-bg: rgba(26, 18, 8, 0.03);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--earth);
+        color: var(--snow);
+        font-family: "Inter", sans-serif;
+        font-weight: 300;
+        overflow-x: hidden;
+        transition:
+          background var(--transition-speed) ease,
+          color var(--transition-speed) ease;
+      }
+
+      /* ══ NAV ══ */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 200;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.2rem 3rem;
+        background: rgba(26, 18, 8, 0);
+        transition:
+          background 0.4s,
+          backdrop-filter 0.4s,
+          border-color var(--transition-speed);
+      }
+      nav.scrolled {
+        background: var(--nav-blend);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border);
+      }
+      .logo {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 1.25rem;
+        color: var(--snow);
+        text-decoration: none;
+        letter-spacing: -0.02em;
+      }
+      .logo span {
+        color: var(--saffron);
+      }
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+      }
+      .nav-back {
+        font-size: 0.78rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--mist);
+        text-decoration: none;
+        transition: color 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+      .nav-back:hover {
+        color: var(--snow);
+      }
+
+      /* Theme Toggle Button */
+      .theme-toggle {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        color: var(--snow);
+        cursor: pointer;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        transition:
+          background 0.2s,
+          border-color 0.2s;
+      }
+      .theme-toggle:hover {
+        border-color: var(--saffron);
+      }
+
+      .nav-book {
+        background: var(--saffron);
+        color: #1a1208;
+        padding: 0.55rem 1.5rem;
+        border-radius: 2px;
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 0.78rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition:
+          background 0.2s,
+          transform 0.1s;
+      }
+      .nav-book:hover {
+        background: #f5a02e;
+      }
+
+      /* ══ HERO ══ */
+      .pkg-hero {
+        height: 92vh;
+        min-height: 600px;
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        overflow: hidden;
+      }
+      .pkg-hero-bg {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(
+            to top,
+            var(--earth) 0%,
+            rgba(26, 18, 8, 0.4) 40%,
+            rgba(26, 18, 8, 0.15) 100%
+          ),
+          linear-gradient(to right, rgba(26, 18, 8, 0.5) 0%, transparent 60%),
+          url("https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=2000&q=85")
+            center/cover no-repeat;
+        transition: background var(--transition-speed) ease;
+      }
+      html.light .pkg-hero-bg {
+        /* Light mode overlay adjustments for legibility over background photography */
+        background:
+          linear-gradient(
+            to top,
+            var(--earth) 0%,
+            rgba(250, 249, 245, 0.4) 50%,
+            rgba(250, 249, 245, 0.15) 100%
+          ),
+          linear-gradient(
+            to right,
+            rgba(250, 249, 245, 0.6) 0%,
+            transparent 70%
+          ),
+          url("https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=2000&q=85")
+            center/cover no-repeat;
+      }
+      .pkg-hero-content {
+        position: relative;
+        z-index: 2;
+        padding: 0 3rem 4.5rem;
+        width: 100%;
+      }
+      .breadcrumb {
+        font-size: 0.72rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--mist);
+        margin-bottom: 1.2rem;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+      .breadcrumb a {
+        color: var(--saffron);
+        text-decoration: none;
+      }
+      .breadcrumb span {
+        opacity: 0.4;
+      }
+
+      .pkg-hero-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 3rem;
+      }
+      .pkg-title-block {
+        max-width: 680px;
+      }
+
+      .difficulty-badge {
+        display: inline-block;
+        background: var(--red);
+        color: #fff;
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 0.65rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        padding: 0.3rem 0.9rem;
+        border-radius: 2px;
+        margin-bottom: 1.2rem;
+      }
+      .pkg-hero-title {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: clamp(3rem, 6vw, 6rem);
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+        margin-bottom: 1.2rem;
+        color: var(--snow);
+      }
+      .pkg-hero-title em {
+        color: var(--saffron);
+        font-style: normal;
+        display: block;
+      }
+      .pkg-hero-tagline {
+        font-size: 1rem;
+        line-height: 1.65;
+        color: var(--snow);
+        opacity: 0.8;
+        max-width: 500px;
+      }
+
+      /* Quick stats strip */
+      .hero-quick-stats {
+        display: flex;
+        flex-direction: column;
+        gap: 1.4rem;
+        background: var(--nav-blend);
+        backdrop-filter: blur(10px);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 2rem 2.5rem;
+        min-width: 240px;
+        flex-shrink: 0;
+        transition:
+          background var(--transition-speed),
+          border-color var(--transition-speed);
+      }
+      .qs-label {
+        font-size: 0.65rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--mist);
+        margin-bottom: 0.2rem;
+      }
+      .qs-val {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: var(--snow);
+      }
+      .qs-val span {
+        color: var(--saffron);
+      }
+
+      /* ══ STICKY SIDEBAR LAYOUT ══ */
+      .pkg-body-wrap {
+        display: grid;
+        grid-template-columns: 1fr 340px;
+        gap: 0;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 3rem;
+      }
+      .pkg-main {
+        padding: 5rem 4rem 5rem 0;
+        border-right: 1px solid var(--border);
+        transition: border-color var(--transition-speed);
+      }
+      .pkg-sidebar {
+        padding: 3rem 0 3rem 3rem;
+      }
+
+      /* ══ SECTION CONFIGS ══ */
+      .sec-eyebrow {
+        font-size: 0.7rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--saffron);
+        margin-bottom: 0.7rem;
+      }
+      .sec-title {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 1.9rem;
+        letter-spacing: -0.025em;
+        margin-bottom: 2rem;
+      }
+      .sec-block {
+        margin-bottom: 5rem;
+      }
+
+      /* ══ STAT CARDS ══ */
+      .stat-cards {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1px;
+        background: var(--border);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        overflow: hidden;
+        margin-bottom: 5rem;
+        transition:
+          background var(--transition-speed),
+          border-color var(--transition-speed);
+      }
+      .stat-card {
+        background: var(--earth);
+        padding: 1.8rem 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        transition: background var(--transition-speed);
+      }
+      .stat-card:hover {
+        background: var(--card-bg);
+      }
+      .stat-icon {
+        font-size: 1.5rem;
+        margin-bottom: 0.3rem;
+      }
+      .stat-n {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 1.6rem;
+        color: var(--saffron);
+      }
+      .stat-l {
+        font-size: 0.75rem;
+        color: var(--mist);
+        letter-spacing: 0.05em;
+        font-weight: 500;
+      }
+      .stat-sub {
+        font-size: 0.78rem;
+        color: var(--mist);
+        opacity: 0.8;
+      }
+
+      /* ══ OVERVIEW ══ */
+      .overview-body {
+        font-size: 0.95rem;
+        line-height: 1.85;
+        color: var(--snow);
+        opacity: 0.8;
+      }
+      .overview-body p {
+        margin-bottom: 1.2rem;
+      }
+      .overview-body strong {
+        color: var(--snow);
+        font-weight: 600;
+      }
+
+      /* ══ HIGHLIGHTS ══ */
+      .highlights-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      .hl-item {
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+        padding: 1.2rem 1.5rem;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        transition:
+          border-color 0.2s,
+          background var(--transition-speed);
+      }
+      .hl-item:hover {
+        border-color: rgba(232, 135, 10, 0.4);
+      }
+      .hl-num {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 0.7rem;
+        color: var(--saffron);
+        min-width: 1.5rem;
+        padding-top: 0.1rem;
+      }
+      .hl-text {
+        font-size: 0.88rem;
+        line-height: 1.5;
+        color: var(--snow);
+        opacity: 0.85;
+      }
+      .hl-text strong {
+        color: var(--snow);
+        font-weight: 600;
+        display: block;
+        margin-bottom: 0.2rem;
+      }
+
+      /* ══ PHOTO GALLERY ══ */
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: auto auto;
+        gap: 0.6rem;
+      }
+      .gallery-item {
+        overflow: hidden;
+        border-radius: 4px;
+        cursor: pointer;
+        position: relative;
+      }
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+        display: block;
+      }
+      .gallery-item:hover img {
+        transform: scale(1.05);
+      }
+      .gallery-item:nth-child(1) {
+        grid-column: 1 / 3;
+        grid-row: 1;
+        aspect-ratio: 16/9;
+      }
+      .gallery-item:nth-child(2) {
+        grid-column: 3;
+        grid-row: 1;
+        aspect-ratio: 3/4;
+      }
+      .gallery-item:nth-child(3) {
+        aspect-ratio: 4/3;
+      }
+      .gallery-item:nth-child(4) {
+        aspect-ratio: 4/3;
+      }
+      .gallery-item:nth-child(5) {
+        aspect-ratio: 4/3;
+      }
+
+      .gallery-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(26, 18, 8, 0.7) 0%,
+          transparent 50%
+        );
+        opacity: 0;
+        transition: opacity 0.3s;
+        display: flex;
+        align-items: flex-end;
+        padding: 1rem;
+      }
+      .gallery-item:hover .gallery-overlay {
+        opacity: 1;
+      }
+      .gallery-caption {
+        font-size: 0.75rem;
+        color: #f5f2ec;
+      }
+
+      /* ══ ELEVATION CHART ══ */
+      .elevation-wrap {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 2rem;
+        margin-bottom: 4rem;
+        transition:
+          background var(--transition-speed),
+          border-color var(--transition-speed);
+      }
+      .elevation-title {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 0.9rem;
+        margin-bottom: 1.5rem;
+      }
+      .elev-chart {
+        position: relative;
+        height: 140px;
+        margin-bottom: 1rem;
+      }
+      .elev-svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+      .elev-path {
+        fill: none;
+        stroke: var(--saffron);
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .elev-fill {
+        opacity: 0.12;
+      }
+      .elev-dot {
+        fill: var(--saffron);
+        stroke: var(--earth);
+        stroke-width: 2;
+        cursor: pointer;
+        transition:
+          r 0.2s,
+          stroke var(--transition-speed);
+      }
+      .elev-dot:hover {
+        r: 6;
+      }
+      .elev-days {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.65rem;
+        color: var(--mist);
+        letter-spacing: 0.08em;
+        font-weight: 500;
+      }
+
+      /* ══ MODERN TAB SYSTEM ══ */
+      .tab-navbar {
+        display: flex;
+        gap: 1.5rem;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 2.5rem;
+        overflow-x: auto;
+        white-space: nowrap;
+        transition: border-color var(--transition-speed);
+      }
+      .tab-btn {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 0.9rem;
+        letter-spacing: 0.02em;
+        color: var(--mist);
+        padding: 1rem 0.2rem;
+        background: none;
+        border: none;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.3s ease;
+      }
+      .tab-btn:hover {
+        color: var(--snow);
+      }
+      .tab-btn.active {
+        color: var(--saffron);
+      }
+      .tab-btn.active::after {
+        content: "";
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: var(--saffron);
+      }
+      .tab-panel {
+        display: none;
+      }
+      .tab-panel.active {
+        display: block;
+        animation: tabFadeIn 0.4s ease-out forwards;
+      }
+
+      @keyframes tabFadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ══ ITINERARY ══ */
+      .itin-day {
+        border-bottom: 1px solid var(--border);
+        overflow: hidden;
+        transition: border-color var(--transition-speed);
+      }
+      .itin-header {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        padding: 1.3rem 0;
+        cursor: pointer;
+      }
+      .itin-header:hover .itin-day-num {
+        background: var(--saffron);
+        color: #1a1208;
+      }
+      .itin-day-num {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        color: var(--mist);
+        padding: 0.35rem 0.7rem;
+        border-radius: 2px;
+        min-width: 56px;
+        text-align: center;
+        transition: all 0.2s;
+        flex-shrink: 0;
+      }
+      .itin-name {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        flex: 1;
+      }
+      .itin-meta-pills {
+        display: flex;
+        gap: 0.6rem;
+        flex-shrink: 0;
+      }
+      .itin-pill {
+        font-size: 0.68rem;
+        color: var(--mist);
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        padding: 0.25rem 0.6rem;
+        border-radius: 2px;
+        white-space: nowrap;
+        transition: all var(--transition-speed);
+      }
+      .itin-chevron {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+        color: var(--mist);
+        transition: transform 0.3s;
+      }
+      .itin-day.open .itin-chevron {
+        transform: rotate(180deg);
+      }
+
+      .itin-body {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .itin-day.open .itin-body {
+        max-height: 400px;
+      }
+      .itin-body-inner {
+        padding: 0 0 1.8rem 3.5rem;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 1.5rem;
+        align-items: start;
+      }
+      .itin-desc {
+        font-size: 0.88rem;
+        line-height: 1.75;
+        color: var(--snow);
+        opacity: 0.75;
+      }
+      .itin-desc strong {
+        color: var(--snow);
+        font-weight: 600;
+      }
+      .itin-details {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        min-width: 160px;
+      }
+      .itin-detail-row {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.75rem;
+        color: var(--mist);
+      }
+      .itin-detail-row span:first-child {
+        font-size: 0.9rem;
+      }
+
+      /* ══ INCLUDES / EXCLUDES ══ */
+      .incl-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+      }
+      .incl-col h4 {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 0.85rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 1.2rem;
+        padding-bottom: 0.7rem;
+        border-bottom: 1px solid var(--border);
+        transition: border-color var(--transition-speed);
+      }
+      .incl-list {
+        list-style: none;
+      }
+      .incl-list li {
+        display: flex;
+        gap: 0.8rem;
+        align-items: flex-start;
+        font-size: 0.85rem;
+        line-height: 1.5;
+        color: var(--snow);
+        opacity: 0.8;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .incl-list li::before {
+        content: "✓";
+        color: #4caf7d;
+        font-weight: 700;
+        flex-shrink: 0;
+        font-size: 0.8rem;
+        padding-top: 0.05rem;
+      }
+      .excl-list li::before {
+        content: "✕";
+        color: var(--red);
+      }
+
+      /* ══ MAP STRIP ══ */
+      .map-strip {
+        border-radius: 6px;
+        overflow: hidden;
+        position: relative;
+        height: 360px;
+        background: var(--pine);
+      }
+      .map-visual {
+        width: 100%;
+        height: 100%;
+        background:
+          radial-gradient(
+            ellipse at 30% 60%,
+            rgba(30, 58, 47, 0.8) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse at 70% 30%,
+            rgba(26, 18, 8, 0.6) 0%,
+            transparent 50%
+          ),
+          url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=70")
+            center/cover no-repeat;
+        opacity: 0.6;
+      }
+      .map-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .route-svg {
+        width: 80%;
+        max-width: 700px;
+      }
+      .route-svg text {
+        fill: #f5f2ec !important;
+      } /* Hardcoded map text color for high dark contrast overlay overlay */
+
+      /* ══ GEAR LIST GRID ══ */
+      .gear-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+      }
+      .gear-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        padding: 1.3rem;
+        font-size: 0.85rem;
+        transition:
+          background var(--transition-speed),
+          border-color var(--transition-speed);
+      }
+      .gear-card h5 {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 0.82rem;
+        margin-bottom: 0.8rem;
+        color: var(--saffron);
+      }
+      .gear-card ul {
+        list-style: none;
+      }
+      .gear-card li {
+        color: var(--snow);
+        opacity: 0.75;
+        padding: 0.3rem 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.8rem;
+      }
+
+      /* ══ STICKY SIDEBAR COMPONENTS ══ */
+      .sidebar-sticky {
+        position: sticky;
+        top: 100px;
+      }
+      .book-card {
+        background: var(--sidebar-card-bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+        margin-bottom: 1.5rem;
+        transition:
+          background var(--transition-speed),
+          border-color var(--transition-speed);
+      }
+      .book-card-header {
+        background: var(--pine);
+        padding: 1.8rem;
+        text-align: center;
+        border-bottom: 1px solid var(--border);
+      }
+      .book-card-header .price-from {
+        font-size: 0.7rem;
+        color: #c8dde8;
+        opacity: 0.8;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .book-card-header .price-main {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 2.8rem;
+        color: var(--saffron);
+        line-height: 1;
+        margin: 0.3rem 0;
+      }
+      .book-card-header .price-note {
+        font-size: 0.75rem;
+        color: #f5f2ec;
+        opacity: 0.6;
+      }
+      .book-card-body {
+        padding: 1.5rem;
+      }
+      .book-field {
+        margin-bottom: 1rem;
+      }
+      .book-field label {
+        display: block;
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--mist);
+        margin-bottom: 0.4rem;
+        font-weight: 500;
+      }
+      .book-field select,
+      .book-field input {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        color: var(--snow);
+        border-radius: 3px;
+        font-family: "Inter", sans-serif;
+        font-size: 0.88rem;
+        outline: none;
+        transition:
+          border-color 0.2s,
+          background var(--transition-speed);
+        appearance: none;
+      }
+      .book-field select:focus,
+      .book-field input:focus {
+        border-color: var(--saffron);
+      }
+      .book-btn {
+        display: block;
+        width: 100%;
+        padding: 1rem;
+        background: var(--saffron);
+        color: #1a1208;
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 0.9rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        border: none;
+        border-radius: 3px;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          transform 0.15s;
+        margin-bottom: 0.8rem;
+      }
+      .book-btn:hover {
+        background: #f5a02e;
+        transform: translateY(-1px);
+      }
+      .book-btn-ghost {
+        display: block;
+        width: 100%;
+        padding: 0.85rem;
+        background: transparent;
+        color: var(--snow);
+        font-family: "Syne", sans-serif;
+        font-weight: 600;
+        font-size: 0.82rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        border: 1px solid var(--border);
+        border-radius: 3px;
+        cursor: pointer;
+        transition:
+          border-color 0.2s,
+          color var(--transition-speed);
+      }
+      .book-btn-ghost:hover {
+        border-color: var(--snow);
+      }
+      .book-reassure {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border);
+        margin-top: 1rem;
+      }
+      .reassure-row {
+        display: flex;
+        gap: 0.6rem;
+        align-items: flex-start;
+        font-size: 0.78rem;
+        color: var(--mist);
+      }
+      .reassure-row span:first-child {
+        font-size: 0.9rem;
+        flex-shrink: 0;
+      }
+
+      /* Sidebar facts */
+      .sidebar-facts {
+        background: var(--sidebar-card-bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        transition:
+          background var(--transition-speed),
+          border-color var(--transition-speed);
+      }
+      .sidebar-facts h4 {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 0.78rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--mist);
+        margin-bottom: 1.2rem;
+      }
+      .fact-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.6rem 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.83rem;
+        transition: border-color var(--transition-speed);
+      }
+      .fact-row:last-child {
+        border-bottom: none;
+      }
+      .fact-key {
+        color: var(--mist);
+      }
+      .fact-val {
+        font-weight: 500;
+        text-align: right;
+      }
+      .fact-val.highlight {
+        color: var(--saffron);
+      }
+
+      /* Seasons module */
+      .sidebar-seasons {
+        background: var(--sidebar-card-bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 1.5rem;
+        transition:
+          background var(--transition-speed),
+          border-color var(--transition-speed);
+      }
+      .sidebar-seasons h4 {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 0.78rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--mist);
+        margin-bottom: 1.2rem;
+      }
+      .month-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.4rem;
+      }
+      .month-cell {
+        text-align: center;
+        padding: 0.5rem 0.2rem;
+        border-radius: 3px;
+        font-size: 0.68rem;
+        font-weight: 500;
+      }
+      .month-cell.best {
+        background: rgba(232, 135, 10, 0.18);
+        color: var(--saffron);
+        border: 1px solid rgba(232, 135, 10, 0.3);
+      }
+      .month-cell.ok {
+        background: rgba(200, 221, 232, 0.15);
+        color: #4a7b9c;
+        border: 1px solid rgba(200, 221, 232, 0.3);
+      }
+      html.dark .month-cell.ok {
+        color: var(--ice);
+      }
+      .month-cell.off {
+        background: var(--card-bg);
+        color: var(--mist);
+        opacity: 0.5;
+        border: 1px solid var(--border);
+      }
+
+      /* ══ SIMILAR PACKAGES ══ */
+      .similar-section {
+        padding: 5rem 3rem;
+        border-top: 1px solid var(--border);
+        transition: border-color var(--transition-speed);
+      }
+      .similar-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        margin-top: 3rem;
+      }
+      .sim-card {
+        border-radius: 6px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        transition:
+          transform 0.3s,
+          border-color 0.3s,
+          background var(--transition-speed);
+        cursor: pointer;
+        text-decoration: none;
+        color: var(--snow);
+        display: block;
+        background: var(--card-bg);
+      }
+      .sim-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--saffron);
+      }
+      .sim-img {
+        height: 180px;
+        overflow: hidden;
+      }
+      .sim-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s;
+      }
+      .sim-card:hover .sim-img img {
+        transform: scale(1.07);
+      }
+      .sim-body {
+        padding: 1.2rem;
+      }
+      .sim-name {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        margin-bottom: 0.4rem;
+      }
+      .sim-meta {
+        font-size: 0.75rem;
+        color: var(--mist);
+        margin-bottom: 0.8rem;
+      }
+      .sim-price {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        color: var(--saffron);
+        font-size: 1.1rem;
+      }
+
+      /* ══ FOOTER ══ */
+      footer {
+        padding: 2.5rem 3rem;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.78rem;
+        color: var(--mist);
+        transition: border-color var(--transition-speed);
+      }
+
+      /* ══ LIGHTBOX ══ */
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 500;
+        background: rgba(26, 18, 8, 0.97);
+        backdrop-filter: blur(20px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s;
+      }
+      .lightbox.active {
+        opacity: 1;
+        pointer-events: all;
+      }
+      .lightbox img {
+        max-width: 90vw;
+        max-height: 85vh;
+        border-radius: 4px;
+        object-fit: contain;
+      }
+      .lightbox-close {
+        position: absolute;
+        top: 2rem;
+        right: 2rem;
+        background: none;
+        border: 1px solid rgba(245, 242, 236, 0.2);
+        color: #f5f2ec;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 1.2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: border-color 0.2s;
+      }
+      .lightbox-close:hover {
+        border-color: #f5f2ec;
+      }
+
+      /* ══ RESPONSIVE ADAPTATIONS ══ */
+      @media (max-width: 960px) {
+        nav {
+          padding: 1rem 1.5rem;
+        }
+        .pkg-hero-content {
+          padding: 0 1.5rem 3rem;
+        }
+        .pkg-hero-inner {
+          flex-direction: column;
+          gap: 2rem;
+          align-items: flex-start;
+        }
+        .hero-quick-stats {
+          flex-direction: row;
+          flex-wrap: wrap;
+          min-width: unset;
+          width: 100%;
+        }
+        .pkg-body-wrap {
+          grid-template-columns: 1fr;
+          padding: 0 1.5rem;
+        }
+        .pkg-main {
+          padding: 3rem 0;
+          border-right: none;
+          border-bottom: 1px solid var(--border);
+        }
+        .pkg-sidebar {
+          padding: 3rem 0;
+        }
+        .sidebar-sticky {
+          position: static;
+        }
+        .stat-cards {
+          grid-template-columns: 1fr 1fr;
+        }
+        .highlights-grid {
+          grid-template-columns: 1fr;
+        }
+        .incl-grid {
+          grid-template-columns: 1fr;
+        }
+        .gear-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .similar-grid {
+          grid-template-columns: 1fr;
+        }
+        .gallery-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .gallery-item:nth-child(1) {
+          grid-column: 1 / 3;
+        }
+        .gallery-item:nth-child(2) {
+          grid-column: auto;
+          aspect-ratio: 4/3;
+        }
+        .itin-body-inner {
+          grid-template-columns: 1fr;
+          padding-left: 0;
+        }
+        .itin-details {
+          flex-direction: row;
+          flex-wrap: wrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ── NAV ── -->
+    <!-- <nav id="nav">
+      <a href="#" class="logo">Yeti<span>Trails</span></a>
+      <div class="nav-right">
+        <div class="nav-right">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="about.html" class="nav-link">About Us</a>
+          <a href="expeditions.html" class="nav-link">Expeditions</a>
+          <a href="media.html" class="nav-link active">Media</a>
+          <a href="contact.html" class="nav-link">Get In Touch</a>
+          <button class="theme-toggle" id="themeToggleBtn">☀️</button>
+        </div>
+      </div>
+    </nav> -->
+
+    <!-- NAV -->
+    <nav
+      id="nav"
+      class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-6 md:px-12 py-6"
+    >
+      <div class="max-w-7xl mx-auto flex items-center justify-between w-full">
+        <a
+          href="#"
+          id="nav-logo"
+          class="font-syne font-extrabold text-xl tracking-tight text-white drop-shadow-md transition-colors"
+          >Yeti<span class="text-saffron">Trails</span></a
+        >
+        <ul
+          id="nav-links"
+          class="hidden md:flex items-center gap-10 list-none text-white drop-shadow-sm transition-colors"
+        >
+          <li>
+            <a
+              href="index.html"
+              class="text-[0.82rem] tracking-widest uppercase font-medium opacity-80 hover:opacity-100 transition-opacity"
+              >Home</a
+            >
+          </li>
+          <li>
+            <a
+              href="about.html"
+              class="text-[0.82rem] tracking-widest uppercase font-medium opacity-80 hover:opacity-100 transition-opacity"
+              >About Us</a
+            >
+          </li>
+          <li>
+            <a
+              href="expeditions.html"
+              class="text-[0.82rem] tracking-widest uppercase font-medium opacity-80 hover:opacity-100 transition-opacity"
+              >Expeditions</a
+            >
+          </li>
+          <li>
+            <a
+              href="media.html"
+              class="text-[0.82rem] tracking-widest uppercase font-medium opacity-80 hover:opacity-100 transition-opacity"
+              >Media</a
+            >
+          </li>
+          <li>
+            <a
+              href="contact.html"
+              class="text-[0.82rem] tracking-widest uppercase font-medium opacity-80 hover:opacity-100 transition-opacity"
+              >Get In Touch</a
+            >
+          </li>
+        <li>
+            <a
+              href="faq.html"
+              class="text-[0.82rem] tracking-widest uppercase font-medium opacity-80 hover:opacity-100 transition-opacity"
+              >FAQ</a
+            >
+          </li>
+          </li>
+          <button class="theme-toggle" id="themeToggleBtn">☀️</button>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- ── HERO ── -->
+    <div class="pkg-hero">
+      <div class="pkg-hero-bg"></div>
+      <div class="pkg-hero-content">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a> <span>/</span>
+          <a href="expeditions.html">Trekking</a> <span>/</span> Everest Base
+          Camp
+        </div>
+        <div class="pkg-hero-inner">
+          <div class="pkg-title-block">
+            <span class="difficulty-badge">Challenging</span>
+            <h1 class="pkg-hero-title">Everest<br /><em>Base Camp</em></h1>
+            <p class="pkg-hero-tagline">
+              Stand at the foot of the world's highest peak. 14 days through
+              Sherpa culture, ancient monasteries, and glacial valleys —
+              culminating at 5,364m on the Khumbu Glacier.
+            </p>
+          </div>
+          <div class="hero-quick-stats">
+            <div class="qs-item">
+              <div class="qs-label">Duration</div>
+              <div class="qs-val"><span>14</span> Days</div>
+            </div>
+            <div class="qs-item">
+              <div class="qs-label">Max Altitude</div>
+              <div class="qs-val"><span>5,545m</span></div>
+            </div>
+            <div class="qs-item">
+              <div class="qs-label">Distance</div>
+              <div class="qs-val"><span>130</span> km</div>
+            </div>
+            <div class="qs-item">
+              <div class="qs-label">Daily Walk</div>
+              <div class="qs-val"><span>5–7</span> hrs</div>
+            </div>
+            <div class="qs-item">
+              <div class="qs-label">From</div>
+              <div class="qs-val"><span>$1,599</span> pp</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── BODY CONTENT WRAPPER ── -->
+    <div class="pkg-body-wrap">
+      <!-- MAIN COLUMN -->
+      <div class="pkg-main">
+        <!-- OVERVIEW CARDS -->
+        <div class="stat-cards">
+          <div class="stat-card">
+            <div class="stat-icon">🏔️</div>
+            <div class="stat-n">5,545m</div>
+            <div class="stat-l">Highest Point</div>
+            <div class="stat-sub">Kala Patthar summit</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <div class="stat-n">14</div>
+            <div class="stat-l">Days Total</div>
+            <div class="stat-sub">KTM to KTM loop</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📏</div>
+            <div class="stat-n">130km</div>
+            <div class="stat-l">Total Distance</div>
+            <div class="stat-sub">Round trip on foot</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">⬆️</div>
+            <div class="stat-n">+4,685m</div>
+            <div class="stat-l">Elevation Gain</div>
+            <div class="stat-sub">From Lukla airport</div>
+          </div>
+        </div>
+
+        <!-- SUMMARY TEXT -->
+        <div class="sec-block">
+          <div class="sec-eyebrow">Overview</div>
+          <h2 class="sec-title">The world's most iconic trek.</h2>
+          <div class="overview-body" id="overviewEl"></div>
+        </div>
+
+        <!-- EXPERIENCE HIGHLIGHTS -->
+        <div class="sec-block">
+          <div class="sec-eyebrow">Highlights</div>
+          <h2 class="sec-title">What you'll experience.</h2>
+          <div class="highlights-grid" id="highlightsEl"></div>
+        </div>
+
+        <!-- MEDIA GALLERY -->
+        <div class="sec-block">
+          <div class="sec-eyebrow">Gallery</div>
+          <h2 class="sec-title">The trail in pictures.</h2>
+          <div class="gallery-grid">
+            <div
+              class="gallery-item"
+              data-img="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1400&q=85"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=900&q=80"
+                alt="Everest approach"
+              />
+              <div class="gallery-overlay">
+                <span class="gallery-caption">Khumbu Valley approach</span>
+              </div>
+            </div>
+            <div
+              class="gallery-item"
+              data-img="https://images.unsplash.com/photo-1516939884455-1445c8652f83?w=1200&q=85"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1516939884455-1445c8652f83?w=600&q=80"
+                alt="Namche Bazaar"
+              />
+              <div class="gallery-overlay">
+                <span class="gallery-caption">Namche Bazaar, 3,440m</span>
+              </div>
+            </div>
+            <div
+              class="gallery-item"
+              data-img="https://images.unsplash.com/photo-1526080652727-5b77f74eacd2?w=1400&q=85"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1526080652727-5b77f74eacd2?w=600&q=80"
+                alt="Monastery"
+              />
+              <div class="gallery-overlay">
+                <span class="gallery-caption">Tengboche Monastery at dawn</span>
+              </div>
+            </div>
+            <div
+              class="gallery-item"
+              data-img="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1400&q=85"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=80"
+                alt="High Peaks"
+              />
+              <div class="gallery-overlay">
+                <span class="gallery-caption"
+                  >Himalayan giants from the trail</span
+                >
+              </div>
+            </div>
+            <div
+              class="gallery-item"
+              data-img="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=1400&q=85"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=600&q=80"
+                alt="Prayer flags"
+              />
+              <div class="gallery-overlay">
+                <span class="gallery-caption"
+                  >Prayer flags, Everest Base Camp</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACCLIMATISATION PROFILE GRAPH -->
+        <div class="elevation-wrap">
+          <div class="elevation-title">Elevation Profile — Day by Day</div>
+          <div class="elev-chart">
+            <svg
+              class="elev-svg"
+              viewBox="0 0 700 130"
+              preserveAspectRatio="none"
+              id="elevSvg"
+            >
+              <defs>
+                <linearGradient id="elevGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#E8870A" stop-opacity="0.4" />
+                  <stop offset="100%" stop-color="#E8870A" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <path class="elev-fill" fill="url(#elevGrad)" id="elevFill" />
+              <path class="elev-path" id="elevLine" />
+              <g id="elevDots"></g>
+            </svg>
+          </div>
+          <div class="elev-days" id="elevDays"></div>
+        </div>
+
+        <!-- INTERACTIVE CENTRAL TABBED HUB -->
+        <div class="tab-interface-wrap mb-12">
+          <div class="tab-navbar">
+            <button class="tab-btn active" data-target="tab-itinerary">
+              Itinerary
+            </button>
+            <button class="tab-btn" data-target="tab-map">Route Map</button>
+            <button class="tab-btn" data-target="tab-inclusions">
+              Inclusions
+            </button>
+            <button class="tab-btn" data-target="tab-gear">Gear List</button>
+          </div>
+
+          <div class="tab-contents">
+            <!-- Tab 1: Itinerary Accordion -->
+            <div class="tab-panel active" id="tab-itinerary">
+              <div class="itinerary" id="itineraryEl"></div>
+            </div>
+
+            <!-- Tab 2: Map Canvas Viewport -->
+            <div class="tab-panel" id="tab-map">
+              <div class="map-strip">
+                <div class="map-visual"></div>
+                <div class="map-overlay">
+                  <svg
+                    class="route-svg"
+                    viewBox="0 0 700 300"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M80,230 C100,220 120,210 150,195 C175,182 190,175 210,165 C230,155 240,148 270,140 C295,133 310,130 330,118 C350,106 355,100 370,90 C380,83 388,78 400,68 C408,61 412,56 420,50 C430,43 435,40 445,45 C455,50 458,58 450,68 C442,78 435,82 430,75"
+                      stroke="#E8870A"
+                      stroke-width="2.5"
+                      stroke-dasharray="8 4"
+                      stroke-linecap="round"
+                    />
+                    <circle cx="80" cy="230" r="6" fill="#E8870A" />
+                    <text x="92" y="235" font-size="10" font-family="Inter">
+                      Lukla
+                    </text>
+                    <circle cx="150" cy="195" r="5" fill="#E8870A" />
+                    <text x="160" y="200" font-size="10" font-family="Inter">
+                      Phakding
+                    </text>
+                    <circle cx="210" cy="165" r="7" fill="#E8870A" />
+                    <text x="222" y="170" font-size="10" font-family="Inter">
+                      Namche Bazaar
+                    </text>
+                    <circle cx="270" cy="140" r="5" fill="#E8870A" />
+                    <text x="280" y="145" font-size="10" font-family="Inter">
+                      Tengboche
+                    </text>
+                    <circle cx="330" cy="118" r="5" fill="#E8870A" />
+                    <text x="340" y="123" font-size="10" font-family="Inter">
+                      Dingboche
+                    </text>
+                    <circle cx="370" cy="90" r="5" fill="#E8870A" />
+                    <text x="380" y="95" font-size="10" font-family="Inter">
+                      Lobuche
+                    </text>
+                    <circle cx="420" cy="50" r="5" fill="#E8870A" />
+                    <text x="430" y="55" font-size="10" font-family="Inter">
+                      Gorak Shep
+                    </text>
+                    <circle
+                      cx="445"
+                      cy="45"
+                      r="9"
+                      fill="none"
+                      stroke="#E8870A"
+                      stroke-width="2"
+                    />
+                    <circle cx="445" cy="45" r="4" fill="#E8870A" />
+                    <text
+                      x="458"
+                      y="38"
+                      fill="#E8870A"
+                      font-size="10"
+                      font-family="Syne"
+                      font-weight="700"
+                    >
+                      EBC 5,364m
+                    </text>
+                    <path
+                      d="M430,75 L435,40"
+                      stroke="#C8DDE8"
+                      stroke-width="1.5"
+                      stroke-dasharray="4 3"
+                    />
+                    <circle cx="435" cy="40" r="4" fill="#C8DDE8" />
+                    <text x="444" y="44" font-size="9" font-family="Inter">
+                      Kala Patthar 5,545m
+                    </text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 3: Inclusions / Exclusions Split -->
+            <div class="tab-panel" id="tab-inclusions">
+              <div class="incl-grid" id="inclusionsEl"></div>
+            </div>
+
+            <!-- Tab 4: Packing Matrix -->
+            <div class="tab-panel" id="tab-gear">
+              <div class="gear-grid" id="gearEl"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- /pkg-main -->
+
+      <!-- SIDEBAR PANELS -->
+      <aside class="pkg-sidebar">
+        <div class="sidebar-sticky">
+          <!-- TRANSACTIONS CARD -->
+          <div class="book-card" id="book">
+            <div class="book-card-header">
+              <div class="price-from">Starting from</div>
+              <div class="price-main">$1,599</div>
+              <div class="price-note">per person · all-inclusive</div>
+            </div>
+            <div class="book-card-body">
+              <div class="book-field">
+                <label>Departure Date</label>
+                <input type="date" id="depDate" />
+              </div>
+              <div class="book-field">
+                <label>Number of People</label>
+                <select>
+                  <option>1 person (solo)</option>
+                  <option>2 people</option>
+                  <option selected>3–5 people</option>
+                  <option>6–10 people</option>
+                </select>
+              </div>
+              <div class="book-field">
+                <label>Package Tier</label>
+                <select id="pkgType">
+                  <option value="1599">Standard Tier — $1,599</option>
+                  <option value="2100">Premium Tier — $2,100</option>
+                </select>
+              </div>
+              <div
+                style="
+                  text-align: center;
+                  margin: 0.8rem 0;
+                  font-size: 0.78rem;
+                  color: var(--mist);
+                "
+              >
+                Total estimate:
+                <strong id="totalEst" style="color: var(--saffron)"
+                  >$1,599</strong
+                >
+              </div>
+              <button class="book-btn">Book This Trek</button>
+              <button class="book-btn-ghost">📧 Request Custom Quote</button>
+              <div class="book-reassure">
+                <div class="reassure-row">
+                  <span>✅</span
+                  ><span>Free cancellation up to 30 days before</span>
+                </div>
+                <div class="reassure-row">
+                  <span>🔒</span><span>No immediate payment required</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- KEY FACTS SUMMARY -->
+          <div class="sidebar-facts">
+            <h4>Trip Facts</h4>
+            <div class="fact-row">
+              <span class="fact-key">Start / End</span
+              ><span class="fact-val">Kathmandu</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-key">Trekking Start</span
+              ><span class="fact-val">Lukla (2,860m)</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-key">Highest Camp</span
+              ><span class="fact-val highlight">5,545m — Kala Patthar</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-key">Accommodation</span
+              ><span class="fact-val">Teahouses / Lodges</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-key">Permits</span
+              ><span class="fact-val">Sagarmatha NP Included</span>
+            </div>
+          </div>
+
+          <!-- SEASONAL DYNAMICS -->
+          <div class="sidebar-seasons">
+            <h4>Best Months</h4>
+            <div class="month-grid">
+              <div class="month-cell off">Jan</div>
+              <div class="month-cell off">Feb</div>
+              <div class="month-cell best">Mar</div>
+              <div class="month-cell best">Apr</div>
+              <div class="month-cell best">May</div>
+              <div class="month-cell off">Jun</div>
+              <div class="month-cell off">Jul</div>
+              <div class="month-cell off">Aug</div>
+              <div class="month-cell ok">Sep</div>
+              <div class="month-cell best">Oct</div>
+              <div class="month-cell best">Nov</div>
+              <div class="month-cell off">Dec</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <!-- /pkg-body-wrap -->
+
+    <!-- SIMILAR EXPEDITIONS -->
+    <div class="similar-section">
+      <div class="sec-eyebrow">You May Also Like</div>
+      <h2 class="sec-title">Similar adventures.</h2>
+      <div class="similar-grid">
+        <a href="#" class="sim-card">
+          <div class="sim-img">
+            <img
+              src="https://images.unsplash.com/photo-1605540436563-5bca919ae766?w=600&q=80"
+              alt="Annapurna"
+            />
+          </div>
+          <div class="sim-body">
+            <div class="sim-name">Annapurna Circuit</div>
+            <div class="sim-meta">16 days · 5,416m · Moderate</div>
+            <div class="sim-price">From $1,200</div>
+          </div>
+        </a>
+        <a href="#" class="sim-card">
+          <div class="sim-img">
+            <img
+              src="https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=600&q=80"
+              alt="Manaslu"
+            />
+          </div>
+          <div class="sim-body">
+            <div class="sim-name">Manaslu Circuit</div>
+            <div class="sim-meta">14 days · 5,160m · Challenging</div>
+            <div class="sim-price">From $1,599</div>
+          </div>
+        </a>
+        <a href="#" class="sim-card">
+          <div class="sim-img">
+            <img
+              src="https://images.unsplash.com/photo-1571732154690-f6d1c3e5178a?w=600&q=80"
+              alt="Mustang"
+            />
+          </div>
+          <div class="sim-body">
+            <div class="sim-name">Upper Mustang MTB</div>
+            <div class="sim-meta">12 days · 3,760m · Expert</div>
+            <div class="sim-price">From $2,400</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <footer>
+      <a href="#" class="logo" style="font-size: 1.1rem"
+        >Yeti<span>Trails</span></a
+      >
+      <span>© 2026 YetiTrails · Kathmandu, Nepal</span>
+    </footer>
+
+    <!-- SYSTEM LIGHTBOX -->
+    <div class="lightbox" id="lightbox">
+      <button class="lightbox-close" id="lbClose">✕</button>
+      <img src="" id="lbImg" alt="" />
+    </div>
+
+    <script>
+      // ══════════════════════════════════════════════════════════════
+      //  CONTENT DICTIONARIES
+      // ══════════════════════════════════════════════════════════════
+
+      const overviewData = [
+        "No trekking destination on Earth carries the mythic weight of <strong>Everest Base Camp</strong>. The journey begins with a heart-stopping mountain flight into Lukla airport (2,860m) and builds steadily through the legendary Sherpa villages of <strong>Namche Bazaar, Tengboche</strong>, and Dingboche before reaching the base of the world's highest peak at 5,364m.",
+        "What most itineraries don't tell you: <strong>Kala Patthar (5,545m)</strong>, not EBC itself, is where you get the finest views of Everest's summit. EBC at 5,364m is a rocky glacier — impressive for its history but photographically dominated by Kala Patthar's panorama.",
+        "Our route is paced specifically for acclimatisation, with strategically placed rest days in Namche and Dingboche. Every detail — from teahouse selection to guide-to-trekker ratios — reflects 18 years of running this route.",
+      ];
+
+      const highlightsData = [
+        {
+          num: "01",
+          title: "Thrilling Lukla Flight",
+          desc: "One of the world's most spectacular mountain approaches — a 35-minute flight over the Himalayas into a cliff-edge runway.",
+        },
+        {
+          num: "02",
+          title: "Namche Bazaar",
+          desc: "The Sherpa capital at 3,440m. Rest day for acclimatisation, the famous Saturday market, Everest panorama viewpoint, and the Edmund Hillary museum.",
+        },
+        {
+          num: "03",
+          title: "Tengboche Monastery",
+          desc: "The most atmospheric monastery in the Khumbu, framed by Ama Dablam, Everest, and Lhotse.",
+        },
+        {
+          num: "04",
+          title: "Khumbu Glacier Walk",
+          desc: "Trek directly on Nepal's longest glacier, crossing crevasses on ladders, surrounded by towering ice seracs.",
+        },
+        {
+          num: "05",
+          title: "Everest Base Camp (5,364m)",
+          desc: "Stand where mountaineering legends began their ascent. Prayer flags, the Khumbu Icefall, and 8,000m giants surround you on all sides.",
+        },
+        {
+          num: "06",
+          title: "Sunrise from Kala Patthar",
+          desc: "5:00 AM. The sky turns gold behind Everest's summit pyramid. No photo does it justice.",
+        },
+      ];
+
+      const inclusionsData = {
+        included: [
+          "All accommodation — teahouses & lodges throughout",
+          "All meals: breakfast and dinner on the trail",
+          "Kathmandu–Lukla–Kathmandu flights (both ways)",
+          "Licensed, English-speaking Sherpa guide",
+          "Porter (1 per 2 trekkers, 15kg limit)",
+          "All required trekking permits (Sagarmatha NP + Khumbu)",
+        ],
+        excluded: [
+          "International flights to/from Kathmandu",
+          "Nepal visa (approx. $50 on arrival)",
+          "Travel & rescue insurance (mandatory)",
+          "Lunches on the trail",
+          "Hot showers, battery charging, wi-fi (extra at teahouses)",
+        ],
+      };
+
+      const gearData = [
+        {
+          icon: "🧥",
+          category: "Clothing",
+          items: [
+            "Down jacket (-15°C)",
+            "Thermal base layers ×3",
+            "Fleece mid-layer",
+            "Trekking pants ×2",
+            "Waterproof shell",
+          ],
+        },
+        {
+          icon: "👟",
+          category: "Footwear",
+          items: [
+            "Waterproof boots",
+            "Camp sandals / crocs",
+            "Wool trekking socks ×4",
+            "Trekking poles",
+          ],
+        },
+        {
+          icon: "🎒",
+          category: "Essentials",
+          items: [
+            "Daypack 25–35L",
+            "Headlamp + extra cells",
+            "Sunscreen SPF 50+",
+            "UV400 Sunglasses",
+            "Water purification",
+          ],
+        },
+      ];
+
+      const elevData = [
+        { day: "D1", label: "KTM–Lukla–Phakding", alt: 2610 },
+        { day: "D2", label: "Namche Bazaar", alt: 3440 },
+        { day: "D3", label: "Namche REST", alt: 3440 },
+        { day: "D4", label: "Tengboche", alt: 3860 },
+        { day: "D5", label: "Dingboche", alt: 4360 },
+        { day: "D6", label: "Dingboche REST", alt: 4360 },
+        { day: "D7", label: "Lobuche", alt: 4940 },
+        { day: "D8", label: "Gorak Shep", alt: 5160 },
+        { day: "D9", label: "EBC + Kala Patthar", alt: 5545 },
+        { day: "D10", label: "Pheriche", alt: 4280 },
+        { day: "D11", label: "Namche", alt: 3440 },
+        { day: "D12", label: "Lukla", alt: 2860 },
+        { day: "D13", label: "Fly to KTM", alt: 1400 },
+        { day: "D14", label: "Kathmandu", alt: 1400 },
+      ];
+
+      const itinerary = [
+        {
+          day: "Day 1",
+          name: "Fly Kathmandu → Lukla → Phakding",
+          alt: "2,610m",
+          walk: "3h / 8km",
+          acc: "Teahouse",
+          desc: "<strong>The adventure begins with a bang.</strong> A 35-minute mountain flight over spectacular Himalayan terrain lands you at Lukla's airport. Trek down through pine forests along the Dudh Kosi river.",
+        },
+        {
+          day: "Day 2",
+          name: "Phakding → Namche Bazaar",
+          alt: "3,440m",
+          walk: "5h / 11km",
+          acc: "Guesthouse",
+          desc: "The trail climbs through dense forest, crossing suspension bridges. The final ascent to Namche is steep but rewarded with your first <strong>clear views of Everest and Ama Dablam</strong>.",
+        },
+        {
+          day: "Day 3",
+          name: "Namche Bazaar — Acclimatisation Day",
+          alt: "3,440m",
+          walk: "3h hike + rest",
+          acc: "Guesthouse",
+          desc: "A crucial rest day. We hike up to the <strong>Everest viewpoint</strong> (3,880m) for your first close look at the great peak, then back down to rest.",
+        },
+        {
+          day: "Day 4",
+          name: "Namche → Tengboche",
+          alt: "3,860m",
+          walk: "5h / 9km",
+          acc: "Lodge",
+          desc: "Contour above the valley through forests of birch and rhododendron, with <strong>constant views of Ama Dablam's dramatic spire</strong>. Visit Tengboche's historic hilltop monastery.",
+        },
+        {
+          day: "Day 5",
+          name: "Tengboche → Dingboche",
+          alt: "4,360m",
+          walk: "5h / 11km",
+          acc: "Teahouse",
+          desc: "Descend through the Imja Khola valley and climb into the wider upper Khumbu. Dingboche sits on an open plateau with <strong>commanding views of Lhotse and Island Peak</strong>.",
+        },
+        {
+          day: "Day 6",
+          name: "Dingboche — Second Acclimatisation Day",
+          alt: "4,360m",
+          walk: "4h hike + rest",
+          acc: "Teahouse",
+          desc: "Acclimatisation hike to the Nangkartshang Peak ridge (5,050m) above Dingboche. Beautiful views of Everest, Lhotse, and Makalu on clear mornings.",
+        },
+        {
+          day: "Day 7",
+          name: "Dingboche → Lobuche",
+          alt: "4,940m",
+          walk: "5h / 10km",
+          acc: "Teahouse",
+          desc: "The trail climbs steadily through the Khumbu Valley, passing the <strong>Thukla climber memorials</strong>. Views of the Khumbu Glacier cascade emerge as you approach Lobuche.",
+        },
+        {
+          day: "Day 8",
+          name: "Lobuche → Gorak Shep → EBC",
+          alt: "5,364m",
+          walk: "7h / 14km",
+          acc: "Teahouse",
+          desc: "The big day. Walk to <strong>Gorak Shep</strong>, drop gear, and push on to Everest Base Camp. Step foot onto the dynamic Khumbu Glacier before returning to Gorak Shep for the night.",
+        },
+        {
+          day: "Day 9",
+          name: "Kala Patthar Sunrise → Pheriche",
+          alt: "4,280m",
+          walk: "7h",
+          acc: "Teahouse",
+          desc: "Ascend Kala Patthar as dawn updates the sky — <strong>the finest perspective of Everest's summit on the entire trek</strong>. Drop down cleanly into the valley floor at Pheriche.",
+        },
+        {
+          day: "Day 10",
+          name: "Pheriche → Namche Bazaar",
+          alt: "3,440m",
+          walk: "6h / 16km",
+          acc: "Guesthouse",
+          desc: "A long descent route back to Namche. The rapid landscape shift as you regain low altitude is remarkable. Celebrate tonight in Namche Bazaar.",
+        },
+        {
+          day: "Day 11",
+          name: "Namche → Lukla",
+          alt: "2,860m",
+          walk: "6h / 19km",
+          acc: "Teahouse",
+          desc: "The final active walking day. Cross the final suspension structures, pack your gear bags, and celebrate the loop completion with your field crew.",
+        },
+        {
+          day: "Day 12",
+          name: "Fly Lukla → Kathmandu",
+          alt: "1,400m",
+          walk: "Flight + transfer",
+          acc: "Hotel",
+          desc: "Early morning clear-weather flight back to Kathmandu. Arrive by noon. Enjoy a free afternoon for relaxation or Thamel shopping before a celebration group dinner.",
+        },
+        {
+          day: "Day 13",
+          name: "Free Day in Kathmandu",
+          alt: "1,400m",
+          walk: "Flexible",
+          acc: "Hotel",
+          desc: "A strategic safety buffer day for weather delays common in mountain aviation. Optional sightseeing tours of Kathmandu valley UNESCO sites.",
+        },
+        {
+          day: "Day 14",
+          name: "Departure Day",
+          alt: "1,400m",
+          walk: "Airport transfer",
+          acc: "—",
+          desc: "Yeti Trails handles your final airport transfer. You leave Nepal changed — 14 days, 130km, and mountain memories built for life.",
+        },
+      ];
+
+      // ══════════════════════════════════════════════════════════════
+      //  THEME ENGINE CONTROLLER (DARK / LIGHT)
+      // ══════════════════════════════════════════════════════════════
+      const themeToggleBtn = document.getElementById("themeToggleBtn");
+      const htmlEl = document.documentElement;
+
+      // Read user preference from localStorage, or default to dark archetype
+      const currentTheme = localStorage.getItem("theme") || "dark";
+      htmlEl.className = currentTheme;
+      updateToggleIcon(currentTheme);
+
+      themeToggleBtn.addEventListener("click", () => {
+        let targetTheme = "dark";
+        if (htmlEl.classList.contains("dark")) {
+          targetTheme = "light";
+        }
+
+        htmlEl.className = targetTheme;
+        localStorage.setItem("theme", targetTheme);
+        updateToggleIcon(targetTheme);
+
+        // Re-render chart elements to match updated background coordinates seamlessly
+        const existingDotsG = document.getElementById("elevDots");
+        if (existingDotsG) existingDotsG.innerHTML = "";
+        const existingDaysDiv = document.getElementById("elevDays");
+        if (existingDaysDiv) existingDaysDiv.innerHTML = "";
+        buildElevation();
+      });
+
+      function updateToggleIcon(theme) {
+        themeToggleBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+      }
+
+      // ══════════════════════════════════════════════════════════════
+      //  DOM INJECTION PIPELINES
+      // ══════════════════════════════════════════════════════════════
+
+      // 1. Overview Text Builder
+      document.getElementById("overviewEl").innerHTML = overviewData
+        .map((p) => `<p>${p}</p>`)
+        .join("");
+
+      // 2. Highlights Cards Grid
+      document.getElementById("highlightsEl").innerHTML = highlightsData
+        .map(
+          (hl) => `
+  <div class="hl-item">
+    <div class="hl-num">${hl.num}</div>
+    <div class="hl-text"><strong>${hl.title}</strong>${hl.desc}</div>
+  </div>
+`,
+        )
+        .join("");
+
+      // 3. Inclusions Panels Split
+      document.getElementById("inclusionsEl").innerHTML = `
+  <div class="incl-col">
+    <h4>✓ Included</h4>
+    <ul class="incl-list">
+      ${inclusionsData.included.map((item) => `<li>${item}</li>`).join("")}
+    </ul>
+  </div>
+  <div class="incl-col">
+    <h4>✕ Not Included</h4>
+    <ul class="incl-list excl-list">
+      ${inclusionsData.excluded.map((item) => `<li>${item}</li>`).join("")}
+    </ul>
+  </div>
+`;
+
+      // 4. Gear Matrix Setup
+      document.getElementById("gearEl").innerHTML = gearData
+        .map(
+          (sec) => `
+  <div class="gear-card">
+    <h5>${sec.icon} ${sec.category}</h5>
+    <ul>
+      ${sec.items.map((item) => `<li>${item}</li>`).join("")}
+    </ul>
+  </div>
+`,
+        )
+        .join("");
+
+      // 5. Accordion Loop Builder
+      const itinEl = document.getElementById("itineraryEl");
+      itinerary.forEach((day, i) => {
+        const div = document.createElement("div");
+        div.className = "itin-day";
+        div.innerHTML = `
+    <div class="itin-header" data-idx="${i}">
+      <span class="itin-day-num">${day.day}</span>
+      <span class="itin-name">${day.name}</span>
+      <div class="itin-meta-pills">
+        <span class="itin-pill">🏔️ ${day.alt}</span>
+        <span class="itin-pill">⏱️ ${day.walk}</span>
+      </div>
+      <svg class="itin-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </div>
+    <div class="itin-body">
+      <div class="itin-body-inner">
+        <p class="itin-desc">${day.desc}</p>
+        <div class="itin-details">
+          <div class="itin-detail-row"><span>🏔️</span><span>${day.alt}</span></div>
+          <div class="itin-detail-row"><span>⏱️</span><span>${day.walk}</span></div>
+          <div class="itin-detail-row"><span>🏠</span><span>${day.acc}</span></div>
+        </div>
+      </div>
+    </div>
+  `;
+        itinEl.appendChild(div);
+      });
+
+      // ══════════════════════════════════════════════════════════════
+      //  INTERACTIVE FUNCTIONAL SCRIPTS
+      // ══════════════════════════════════════════════════════════════
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Navbar dynamic scroll attachment
+      window.addEventListener("scroll", () => {
+        document
+          .getElementById("nav")
+          .classList.toggle("scrolled", window.scrollY > 60);
+      });
+
+      // Structural scroll entrance triggers
+      gsap.utils.toArray(".stat-card").forEach((el, i) => {
+        gsap.from(el, {
+          opacity: 0,
+          y: 30,
+          duration: 0.6,
+          delay: i * 0.08,
+          ease: "power2.out",
+          scrollTrigger: { trigger: el, start: "top 90%" },
+        });
+      });
+
+      gsap.utils.toArray(".hl-item").forEach((el, i) => {
+        gsap.from(el, {
+          opacity: 0,
+          y: 25,
+          duration: 0.5,
+          delay: (i % 2) * 0.1,
+          ease: "power2.out",
+          scrollTrigger: { trigger: el, start: "top 90%" },
+        });
+      });
+
+      gsap.utils.toArray(".gallery-item").forEach((el, i) => {
+        gsap.from(el, {
+          opacity: 0,
+          scale: 0.96,
+          duration: 0.7,
+          delay: i * 0.08,
+          ease: "power2.out",
+          scrollTrigger: { trigger: el, start: "top 92%" },
+        });
+      });
+
+      // CENTRAL TAB HUB CONTROLLER
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+
+      tabButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          tabButtons.forEach((btn) => btn.classList.remove("active"));
+          tabPanels.forEach((pnl) => pnl.classList.remove("active"));
+
+          button.classList.add("active");
+          const targetPanel = document.getElementById(
+            button.getAttribute("data-target"),
+          );
+          targetPanel.classList.add("active");
+
+          // Instantly notify ScrollTrigger to calculate fresh document limits after view structural reflows
+          ScrollTrigger.refresh();
+        });
+      });
+
+      // DYNAMIC ELEVATION PROFILE VECTOR ENGINE
+      function buildElevation() {
+        const svg = document.getElementById("elevSvg");
+        const w = 700,
+          h = 130,
+          pad = 20;
+        const minAlt = 1200,
+          maxAlt = 5700;
+
+        // Track dynamic stroke variables depending on the active DOM mode context
+        const currentMode = document.documentElement.classList.contains("dark")
+          ? "dark"
+          : "light";
+        const dotStrokeColor = currentMode === "dark" ? "#1A1208" : "#FAF9F5";
+
+        const xs = elevData.map(
+          (_, i) => pad + (i / (elevData.length - 1)) * (w - pad * 2),
+        );
+        const ys = elevData.map(
+          (d) =>
+            h - pad - ((d.alt - minAlt) / (maxAlt - minAlt)) * (h - pad * 2),
+        );
+
+        const pts = xs.map((x, i) => `${x},${ys[i]}`).join(" ");
+        document
+          .getElementById("elevLine")
+          .setAttribute("d", `M${pts.replace(/ /g, "L")}`);
+        document
+          .getElementById("elevFill")
+          .setAttribute(
+            "d",
+            `M${xs[0]},${h} L${pts.replace(/ /g, "L")} L${xs[xs.length - 1]},${h} Z`,
+          );
+
+        const dotsG = document.getElementById("elevDots");
+        elevData.forEach((d, i) => {
+          const circle = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "circle",
+          );
+          circle.setAttribute("cx", xs[i]);
+          circle.setAttribute("cy", ys[i]);
+          circle.setAttribute("r", d.alt === 5545 ? 7 : 4);
+          circle.setAttribute("class", "elev-dot");
+          circle.setAttribute("stroke", dotStrokeColor);
+          if (d.alt === 5545)
+            circle.setAttribute(
+              "fill",
+              currentMode === "dark" ? "#fff" : "var(--pine)",
+            );
+          dotsG.appendChild(circle);
+
+          if (
+            d.alt === 5545 ||
+            d.alt === 3440 ||
+            d.alt === 5160 ||
+            i === 0 ||
+            i === elevData.length - 1
+          ) {
+            const text = document.createElementNS(
+              "http://www.w3.org/2000/svg",
+              "text",
+            );
+            text.setAttribute("x", xs[i]);
+            text.setAttribute("y", ys[i] - 10);
+            text.setAttribute("text-anchor", "middle");
+            text.setAttribute(
+              "fill",
+              d.alt === 5545 ? "var(--saffron)" : "var(--snow)",
+            );
+            text.setAttribute("font-size", "9");
+            text.setAttribute("font-weight", "600");
+            text.setAttribute("font-family", "Inter");
+            text.textContent = d.alt + "m";
+            dotsG.appendChild(text);
+          }
+        });
+
+        const daysDiv = document.getElementById("elevDays");
+        elevData.forEach((d) => {
+          const span = document.createElement("span");
+          span.textContent = d.day;
+          daysDiv.appendChild(span);
+        });
+      }
+      buildElevation();
+
+      // Chart Animation attachment
+      ScrollTrigger.create({
+        trigger: ".elevation-wrap",
+        start: "top 80%",
+        onEnter: () => {
+          const path = document.getElementById("elevLine");
+          const len = path.getTotalLength();
+          gsap.fromTo(
+            path,
+            { strokeDasharray: len, strokeDashoffset: len },
+            { strokeDashoffset: 0, duration: 2, ease: "power2.out" },
+          );
+          gsap.from(".elev-dot", {
+            opacity: 0,
+            scale: 0,
+            transformOrigin: "center",
+            duration: 0.4,
+            stagger: 0.08,
+            delay: 0.5,
+          });
+        },
+      });
+
+      // Accordion Toggle Core Click Logic
+      itinEl.addEventListener("click", (e) => {
+        const header = e.target.closest(".itin-header");
+        if (!header) return;
+        const day = header.closest(".itin-day");
+        const wasOpen = day.classList.contains("open");
+        document
+          .querySelectorAll(".itin-day.open")
+          .forEach((d) => d.classList.remove("open"));
+        if (!wasOpen) {
+          day.classList.add("open");
+          gsap.from(day.querySelector(".itin-body-inner"), {
+            opacity: 0,
+            y: -10,
+            duration: 0.3,
+          });
+        }
+      });
+      document.querySelector(".itin-day").classList.add("open");
+
+      // System Lightbox Event Listeners
+      const lightbox = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      document.querySelectorAll(".gallery-item").forEach((item) => {
+        item.addEventListener("click", () => {
+          lbImg.src = item.dataset.img;
+          lightbox.classList.add("active");
+          gsap.from(lbImg, { scale: 0.9, opacity: 0, duration: 0.3 });
+        });
+      });
+      document
+        .getElementById("lbClose")
+        .addEventListener("click", () => lightbox.classList.remove("active"));
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) lightbox.classList.remove("active");
+      });
+
+      // Dynamic Value Calculator Logic Attachment
+      const pkgType = document.getElementById("pkgType");
+      const totalEst = document.getElementById("totalEst");
+      pkgType?.addEventListener("change", () => {
+        totalEst.textContent = "$" + parseInt(pkgType.value).toLocaleString();
+      });
+    </script>
+  </body>
+</html>
